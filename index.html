@@ -278,6 +278,7 @@
   .wx-top{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--sub);text-transform:uppercase}
   .wx-temp{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1}
   .wx-sub{font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.55}
+  .wx-dots{position:absolute;right:2px;top:50%;transform:translateY(-50%);pointer-events:none}   /* dot-matrix weather icon */
 
   .c-music{grid-area:music;--accent:var(--pink);padding:16px;display:flex;flex-direction:column;gap:8px}
   .music-eyebrow{align-self:flex-start}
@@ -701,11 +702,11 @@
 
       <button class="card content c-currently" data-modal="currently" aria-haspopup="dialog">
         <span class="ind">↗</span>
-        <span class="cur-top"><span class="kick">Right now at</span></span>
+        <span class="cur-top"><span class="kick">Just launched</span></span>
         <span class="cur-logos"><img class="cur-logo" data-gw="getwyz" alt="GetWyz"></span>
         <span class="cur-title">From &ldquo;someday&rdquo; to HomeOwner Day.</span>
         <span class="cur-sub">Senior UX Designer at GetWyz, helping users turn homeownership from a vague goal into a clear, actionable plan.</span>
-        <span class="cur-open">See what I&rsquo;m building ↗</span>
+        <span class="cur-open">See what we shipped ↗</span>
       </button>
 
       <button class="card content c-clients" data-modal="clients" aria-haspopup="dialog">
@@ -747,8 +748,9 @@
 
       <div class="card c-weather">
         <span class="demo-tag" id="wxTag">loading</span>
-        <span class="wx-top"><span id="wxIcon">·</span> Clemmons, NC</span>
+        <span class="wx-top">Clemmons, NC</span>
         <div><span class="wx-temp" id="wxTemp">—°</span><div class="wx-sub"><span id="wxCond">…</span> · <span id="clock">—</span></div></div>
+        <canvas class="wx-dots" id="wxDots" aria-hidden="true"></canvas>
       </div>
 
       <div class="card c-movies">
@@ -863,16 +865,22 @@
   <!-- modal templates -->
   <template id="m-currently">
     <div class="m-logos"><img class="m-logo" data-gw="getwyz" alt="GetWyz"><span class="x">·</span><img class="m-logo" data-gw="getwyz_mortgage" alt="GetWyz Mortgage"></div>
-    <p class="m-kick">Right now</p>
+    <p class="m-kick">Just launched</p>
     <h2 class="m-title" id="mtitle">Senior UX Designer at GetWyz.</h2>
-    <p class="m-body">GetWyz is built around a simple idea: homeownership should feel less like a mystery and more like a path you can actually follow. The product helps users understand where they are today, what needs to change, and how to move toward their HomeOwner Day with clearer financial modeling, plain-language education, and guidance along the way.</p>
-    <p class="m-body">GetWyz Mortgage carries that same approach into the lending side, with straightforward support for buying, refinancing, and tapping equity. The goal is to give people clearer options, straighter answers, and a less stressful experience from pre-qualification to closing, so they can make decisions with more confidence and context.</p>
-    <p class="m-body">As part of a small design team building the ecosystem from the ground up, I&rsquo;ve helped shape the experience across nearly every touchpoint: the GetWyz platform, the GetWyz Mortgage point-of-sale experience, GetWyz.com, GetWyzMortgage.com, marketing email templates, brand and marketing materials, and the design system strategy that keeps the work connected.</p>
-    <p class="m-body">The role sits at the intersection of product design, brand, content, systems, and launch execution. I work closely with developers, copywriters, stakeholders, and leadership to turn a complex financial journey into something clearer, warmer, and easier to act on.</p>
-    <p class="m-body2">This is the largest, most cross-functional product push I&rsquo;ve been part of: a full ecosystem built around helping people understand, plan for, and move toward homeownership. GetWyz launches in <b>August &rsquo;26</b>.</p>
+    <p class="m-body">GetWyz is live on iOS and web. It&rsquo;s built around a simple idea: homeownership should feel less like a mystery and more like a path you can actually follow. The product helps first-time buyers understand where they are today, what needs to change, and how to move toward their HomeOwner Day, the month and year they&rsquo;ll be ready to buy, with clearer financial modeling, plain-language education, and guidance along the way.</p>
+    <p class="m-body">GetWyz Mortgage carries that same approach into the lending side, with straightforward support for buying, refinancing, and tapping equity. The goal is clearer options, straighter answers, and a less stressful experience from pre-qualification to closing, so people can make decisions with more confidence and context.</p>
+    <p class="m-body">As part of a small design team building the ecosystem from the ground up, I&rsquo;ve designed across nearly every touchpoint: the iOS app, the web app, the GetWyz Mortgage point-of-sale experience, internal tools, GetWyz.com and GetWyzMortgage.com, marketing email templates, brand and marketing materials, and the design system that keeps it all connected.</p>
+    <p class="m-body">The work spans product design, brand, content, systems, and launch execution, in close collaboration with developers, copywriters, stakeholders, and leadership, all to turn a complex financial journey into something clearer, warmer, and easier to act on.</p>
+    <p class="m-body2">This is the largest, most cross-functional product push I&rsquo;ve been part of: a full ecosystem built around helping people understand, plan for, and move toward homeownership. And now it&rsquo;s out in the world.</p>
+    <div class="chips">
+      <span>iOS app</span><span>Web app</span><span>Mortgage point-of-sale</span><span>Internal tools</span><span>Marketing websites</span><span>Brand &amp; marketing</span>
+      <span>Email templates</span><span>Design systems</span><span>Product strategy</span><span>Prototyping</span><span>UX writing</span><span>Accessibility</span>
+      <span>Developer handoff</span><span>QA</span><span>Stakeholder alignment</span><span>Cross-functional collaboration</span><span>Launch execution</span>
+    </div>
     <div class="m-cta">
       <a class="btn" href="https://getwyz.com" target="_blank" rel="noopener">Visit GetWyz.com ↗</a>
       <a class="btn" href="https://getwyzmortgage.com" target="_blank" rel="noopener">Visit GetWyz Mortgage ↗</a>
+      <a class="btn" href="https://apps.apple.com/us/app/getwyz-home-buying-plan/id6758524221" target="_blank" rel="noopener">Get the iOS app ↗</a>
     </div>
   </template>
 
@@ -1943,17 +1951,144 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     if(interact){raf=requestAnimationFrame(draw);}else{draw();}
   }
 
+  // Dot-matrix weather icon. Built from the footer III's dot field: 3.5px pitch (3 under 560px wide), radius .42 of
+  // the pitch, ink at rest. Sun, stars, moon, rain, snow and lightning take a palette colour; clouds and fog stay ink.
+  // With a mouse the dots scatter from the cursor, spring home and light up in the palette, as the III does.
+  // Nothing runs while the icon is at rest.
+  const wxDots=(function(){
+    const cv=document.getElementById("wxDots");if(!cv)return function(){};
+    const ctx=cv.getContext("2d"),N=18;
+    const PAL=[[79,157,87],[43,182,160],[46,134,230],[123,92,230],[224,71,44],[240,136,60],[231,169,0],[224,86,142],[63,169,201]];
+    const ACC={sun:PAL[6],moon:PAL[3],star:PAL[6],rain:PAL[2],snow:PAL[8],bolt:PAL[5]};
+    const live=matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A painter for the 18 x 18 grid. Each cell ends up empty or {v,t}: v is 1 for a full dot, .5 for a faint one; t names the part.
+    function paint(icon){
+      const c=new Array(N*N).fill(null);
+      const set=(i,j,v,t)=>{if(i>=0&&j>=0&&i<N&&j<N)c[j*N+i]=v?{v,t}:null;};
+      const each=f=>{for(let j=0;j<N;j++)for(let i=0;i<N;i++)f(i,j);};
+      const g={
+        disc(cx,cy,r,v,t){each((i,j)=>{if(Math.hypot(i-cx,j-cy)<=r)set(i,j,v,t);});},
+        dot(x,y,v,t){set(Math.round(x),Math.round(y),v,t);},
+        line(x0,y0,x1,y1,v,t){
+          let a=Math.round(x0),b=Math.round(y0);
+          const A=Math.round(x1),B=Math.round(y1),dx=Math.abs(A-a),dy=-Math.abs(B-b),sx=a<A?1:-1,sy=b<B?1:-1;
+          for(let e=dx+dy;;){set(a,b,v,t);if(a===A&&b===B)break;const e2=2*e;if(e2>=dy){e+=dy;a+=sx;}if(e2<=dx){e+=dx;b+=sy;}}
+        },
+        plus(x,y,v,t){const i=Math.round(x),j=Math.round(y);for(const[p,q]of[[0,0],[-1,0],[1,0],[0,-1],[0,1]])set(i+p,j+q,v,t);},
+        // a cloud w wide with its flat base on row `by`: a slab with clipped corners and two bumps.
+        // it clears a one-dot margin first, so it reads as sitting in front of the sun or moon.
+        cloud(cx,by,w,v=1){
+          const half=u=>Math.round(u*2)/2;
+          const x0=Math.round(cx-w/2),x1=Math.round(cx+w/2),y1=Math.round(by),y0=y1-Math.max(2,Math.round(.3*w))+1;
+          const bumps=[[half(cx+.07*w),half(by-.34*w),.255*w],[half(cx-.22*w),half(by-.25*w),.17*w]],cells=[];
+          each((i,j)=>{if((i>=x0&&i<=x1&&j>=y0&&j<=y1&&!((i===x0||i===x1)&&(j===y0||j===y1)))||bumps.some(([a,b,r])=>Math.hypot(i-a,(j-b)*1.08)<=r))cells.push([i,j]);});
+          for(const[i,j]of cells)for(let q=-1;q<2;q++)for(let p=-1;p<2;p++)set(i+p,j+q,0);
+          for(const[i,j]of cells)set(i,j,v,"cloud");
+        },
+        // a disc with eight one-dot rays, one empty cell out from the disc (r+2 along the axes, rounded on the diagonals).
+        // integer centres keep the disc symmetrical: r 3.3 gives a 7-dot disc, 2.3 a 5-dot one.
+        sun(cx,cy,r){g.disc(cx,cy,r,1,"sun");for(let n=0;n<8;n++){const a=n*Math.PI/4;g.dot(cx+Math.cos(a)*(r+2),cy+Math.sin(a)*(r+2),1,"sun");}},
+        // the moon is the sun's disc without rays; a crescent's horns stair-step at this pitch
+        moon(cx,cy,r){g.disc(cx,cy,r,1,"moon");},
+        rain(xs,len,y=12,v=1){for(const x of xs)g.line(x,y,x-len,y+len,v,"rain");}
+      };
+      icon(g);return c;
+    }
+
+    // The eighteen icons.
+    const I={
+      clearDay:g=>g.sun(9,9,3.3),
+      clearNight:g=>{g.moon(9,9,3.3);g.dot(14,3,1,"star");g.dot(16,8,.5,"star");g.dot(2,3,.5,"star");g.dot(3,13,1,"star");g.dot(15,14,.5,"star");g.dot(6,1,.5,"star");},
+      mostlyDay:g=>{g.sun(6,5,3.3);g.cloud(12,16,10);},
+      mostlyNight:g=>{g.moon(7,6,3.3);g.dot(15,2,.5,"star");g.dot(13,5,1,"star");g.dot(1,1,.5,"star");g.dot(2,12,1,"star");g.dot(16,8,.5,"star");g.cloud(12,16,10);},
+      partlyDay:g=>{g.sun(13,5,2.3);g.cloud(7.5,15,13);},
+      partlyNight:g=>{g.moon(13,5,2.3);g.dot(4,4,.5,"star");g.dot(7,1,1,"star");g.dot(1,7,.5,"star");g.dot(17,1,.5,"star");g.dot(10,2,.5,"star");g.cloud(7.5,15,13);},
+      overcast:g=>{g.cloud(12.5,7,8,.5);g.cloud(7.5,15,13);},
+      fog:g=>{g.cloud(8.5,9,13);g.line(1,12,12,12,1,"fog");g.line(5,14,16,14,.5,"fog");g.line(2,16,11,16,1,"fog");},
+      drizzle:g=>{g.cloud(8.5,10,13);for(const[x,y]of[[4,12],[9,12],[14,12],[6.5,14.5],[11.5,14.5],[4,17],[9,17]])g.dot(x,y,1,"rain");},
+      rain:g=>{g.cloud(8.5,10,13);g.rain([6,10.5,15],3);},
+      heavyRain:g=>{g.cloud(8.5,10,13);g.rain([5.5,9,12.5,16],5);},
+      showers:g=>{g.sun(13,4,2.3);g.cloud(7.5,11,12);g.rain([5.5,10.5],3,13);},
+      heavyShowers:g=>{g.sun(13,4,2.3);g.cloud(7.5,11,12);g.rain([4.5,8,11.5],4,13);},
+      // at night the showers keep their cloud and rain and swap the sun for the moon;
+      // the cloud sits one row lower than by day to make room for it.
+      showersNight:g=>{g.moon(14,4,2.3);g.dot(3,2,.5,"star");g.dot(8,1,1,"star");g.dot(17,8,.5,"star");g.dot(1,6,.5,"star");g.cloud(7,12,12);g.rain([5,10],3,14);},
+      heavyShowersNight:g=>{g.moon(14,4,2.3);g.dot(3,2,.5,"star");g.dot(8,1,1,"star");g.dot(17,8,.5,"star");g.dot(1,6,.5,"star");g.cloud(7,12,12);g.rain([4,7.5,11],3,14);},
+      snow:g=>{g.cloud(8.5,10,13);g.plus(5,14,1,"snow");g.plus(12,14,1,"snow");g.dot(8.5,12,.5,"snow");g.dot(8.5,17,.5,"snow");},
+      heavySnow:g=>{g.cloud(8.5,10,13);g.plus(3.5,13,1,"snow");g.plus(8.5,15.5,1,"snow");g.plus(13.5,13,1,"snow");g.dot(3.5,17,.5,"snow");g.dot(13.5,17,.5,"snow");},
+      storms:g=>{g.cloud(8.5,10,13);
+        g.line(10,11,8,13,1,"bolt");g.line(11,11,9,13,1,"bolt");g.line(8,13,12,13,1,"bolt");
+        g.line(10,14,8,16,1,"bolt");g.line(11,14,9,16,1,"bolt");g.dot(8,17,1,"bolt");
+        g.rain([3.5],3,12,.5);g.rain([16],3,12,.5);}
+    };
+    // Open-Meteo WMO code + is_day -> icon. Same groups as wmo(), with night versions for 0, 1, 2 and 80 to 82.
+    // Codes wmo() has no label for (56/57 freezing drizzle, 66/67 freezing rain, 77, 85/86 snow) still get an icon here.
+    function pick(code,day){
+      day=day==null?1:+day;   // no is_day in the response: assume day rather than showing moons at noon
+      const M={0:day?"clearDay":"clearNight",1:day?"mostlyDay":"mostlyNight",2:day?"partlyDay":"partlyNight",3:"overcast",45:"fog",48:"fog",
+        51:"drizzle",53:"drizzle",55:"drizzle",56:"drizzle",57:"drizzle",61:"rain",63:"rain",65:"heavyRain",66:"rain",67:"heavyRain",
+        71:"snow",73:"snow",75:"heavySnow",77:"snow",80:day?"showers":"showersNight",81:day?"showers":"showersNight",82:day?"heavyShowers":"heavyShowersNight",
+        85:"snow",86:"heavySnow",95:"storms",96:"storms",99:"storms"};
+      return I[M[code]||"overcast"];
+    }
+
+    let cur=null,dots=[],W=0,R=1.47,reach=49,raf=0,mx=-999,my=-999,S=0,DPR=0;
+    function ink(){const m=getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().match(/^#([0-9a-f]{6})$/i);if(!m)return[120,110,95];const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255];}
+    function build(){
+      if(!cur)return;
+      const s=innerWidth<560?3:3.5,dpr=Math.min(3,window.devicePixelRatio||1);S=s;DPR=dpr;
+      R=Math.max(1,s*.42);reach=s*14;
+      W=2*Math.round(((N-1)*s+14*s)/2);const pad=(W-(N-1)*s)/2;   // 7 pitches of room each side: scattered dots fly about 25 px, and 4 pitches clipped them
+      cv.style.width=cv.style.height=W+"px";cv.width=cv.height=Math.round(W*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      const c=paint(cur);dots=[];
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){const d=c[j*N+i];if(!d)continue;
+        const hx=pad+i*s,hy=pad+j*s,p=PAL[Math.min(PAL.length-1,Math.floor(hx/W*PAL.length))];
+        dots.push({hx,hy,x:hx,y:hy,vx:0,vy:0,glow:0,v:d.v,t:d.t,lit:[p[0]+(255-p[0])*.28,p[1]+(255-p[1])*.28,p[2]+(255-p[2])*.28]});}
+      draw();
+    }
+    function draw(){
+      const base=ink();ctx.clearRect(0,0,W,W);
+      for(const d of dots){const b=ACC[d.t]||base,k=d.glow,L=d.lit,faint=d.v<1;
+        ctx.globalAlpha=faint?.5+.5*k:1;
+        ctx.fillStyle="rgb("+((b[0]+(L[0]-b[0])*k)|0)+","+((b[1]+(L[1]-b[1])*k)|0)+","+((b[2]+(L[2]-b[2])*k)|0)+")";
+        ctx.beginPath();ctx.arc(d.x,d.y,R*(faint?.72:1),0,6.2832);ctx.fill();}
+      ctx.globalAlpha=1;
+    }
+    function frame(){
+      raf=0;const rr=reach*reach;
+      let busy=mx>-reach&&my>-reach&&mx<W+reach&&my<W+reach;
+      for(const d of dots){let heat=0;const dx=d.x-mx,dy=d.y-my,d2=dx*dx+dy*dy;
+        if(d2<rr&&d2>0.01){const dist=Math.sqrt(d2);heat=1-dist/reach;const f=heat*2.8;d.vx+=(dx/dist)*f;d.vy+=(dy/dist)*f;}
+        d.vx+=(d.hx-d.x)*0.06;d.vy+=(d.hy-d.y)*0.06;d.vx*=0.82;d.vy*=0.82;d.x+=d.vx;d.y+=d.vy;
+        d.glow=Math.max(d.glow*0.92,heat);
+        if(d.glow>0.01||Math.abs(d.x-d.hx)>0.05||Math.abs(d.y-d.hy)>0.05)busy=true;}
+      if(!busy)for(const d of dots){d.x=d.hx;d.y=d.hy;d.vx=d.vy=0;d.glow=0;}   // settled: snap home and stop
+      draw();
+      if(busy)raf=requestAnimationFrame(frame);
+    }
+    if(live){
+      addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+        if(!raf&&mx>-reach&&my>-reach&&mx<W+reach&&my<W+reach)raf=requestAnimationFrame(frame);});
+      document.documentElement.addEventListener("mouseleave",()=>{mx=-999;my=-999;});
+    }
+    addEventListener("resize",()=>{if((innerWidth<560?3:3.5)!==S||Math.min(3,window.devicePixelRatio||1)!==DPR)build();});
+    new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});   // ink follows the theme
+    return function(code,day){cur=pick(code,day);build();};
+  })();
+
   // clock + weather
   const clock=document.getElementById("clock");
   (function tick(){clock.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});setTimeout(tick,15000);})();
-  const wxTemp=document.getElementById("wxTemp"),wxCond=document.getElementById("wxCond"),wxIcon=document.getElementById("wxIcon"),wxTag=document.getElementById("wxTag");
-  function wmo(c,day){const M={0:["Clear",day?"☀":"☾"],1:["Mostly clear",day?"🌤":"☾"],2:["Partly cloudy","⛅"],3:["Overcast","☁"],45:["Fog","🌫"],48:["Fog","🌫"],51:["Drizzle","🌦"],53:["Drizzle","🌦"],55:["Drizzle","🌦"],61:["Rain","🌧"],63:["Rain","🌧"],65:["Heavy rain","🌧"],71:["Snow","🌨"],73:["Snow","🌨"],75:["Heavy snow","🌨"],80:["Showers","🌦"],81:["Showers","🌦"],82:["Heavy showers","🌧"],95:["Storms","⛈"],96:["Storms","⛈"],99:["Storms","⛈"]};return M[c]||["—","☁"];}
+  const wxTemp=document.getElementById("wxTemp"),wxCond=document.getElementById("wxCond"),wxTag=document.getElementById("wxTag");
+  // WMO weather code -> label. The icon is drawn by wxDots(), which covers the same codes plus the freezing and snow-shower ones.
+  function wmo(c){const M={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",61:"Rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",71:"Snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Showers",81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Storms",96:"Storms",99:"Storms"};return M[c]||"—";}
   function countTo(n){if(reduce){wxTemp.textContent=n+"°";return;}const start=performance.now();(function f(t){const k=Math.min(1,(t-start)/600);wxTemp.textContent=Math.round(n*(k*(2-k)))+"°";if(k<1)requestAnimationFrame(f);})(start);}
   (async function(){try{
     const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=36.0215&longitude=-80.382&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit&timezone=auto");
     if(!r.ok)throw 0;const d=await r.json(),c=d&&d.current;if(!c||typeof c.temperature_2m!=="number")throw 0;
-    const m=wmo(c.weather_code,c.is_day);countTo(Math.round(c.temperature_2m));wxCond.textContent=m[0];wxIcon.textContent=m[1];wxTag.textContent="live";
-  }catch(e){wxTag.textContent="offline";wxCond.textContent="—";wxIcon.textContent="☁";}})();
+    countTo(Math.round(c.temperature_2m));wxCond.textContent=wmo(c.weather_code);wxDots(c.weather_code,c.is_day);wxTag.textContent="live";
+  }catch(e){wxTag.textContent="offline";wxCond.textContent="—";wxDots(3,1);}})();
 
   // shelves with distinct motion: movies = cinematic reel, books = page flip
   function shelfData(base){const poster=document.getElementById(base+"Poster");
