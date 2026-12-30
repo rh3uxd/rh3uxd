@@ -121,6 +121,14 @@
     display:flex;align-items:baseline;gap:.16em;flex-wrap:wrap;cursor:default}
   .nm-iii{display:inline-block;vertical-align:baseline}
   .lh-role{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--sub);text-transform:uppercase}
+  .lh-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  /* "Open to work" badge: brand yellow, dark ink text in both themes, opens the résumé modal */
+  .otw{--otw:var(--yellow);display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1F1B16;background:var(--otw);border:0;border-radius:999px;padding:6px 12px 6px 10px;cursor:pointer;line-height:1;white-space:nowrap;box-shadow:0 1px 0 color-mix(in srgb,var(--otw) 55%,#000);transition:transform .18s,box-shadow .18s,filter .18s}
+  .otw:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 4px 12px color-mix(in srgb,var(--otw) 45%,transparent)}
+  .otw:active{transform:translateY(0);box-shadow:0 1px 0 color-mix(in srgb,var(--otw) 55%,#000)}
+  .otw:focus-visible{outline:2.5px solid var(--otw);outline-offset:3px}
+  .otw-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#1F1B16;flex-shrink:0}
+  .otw-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1F1B16;opacity:.45;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite}
   /* per-letter ripple (slower) */
   .lh-name .ltr{display:inline-block;transform-origin:bottom center;will-change:transform}
   .lh-name .ltr.pop{animation:letterpop .6s cubic-bezier(.3,.8,.25,1)}
@@ -316,6 +324,12 @@
   .foot{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:6px}
   .foot-meta,.foot-built{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--sub);text-align:center}
   .foot-built{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+  .ft-copy-wrap{position:relative;display:inline-block}
+  .foot-meta .ft-copy{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--sub) 65%,transparent);transition:color .15s}
+  .foot-meta .ft-link{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sub) 45%,transparent);transition:color .15s}
+  .foot-meta .ft-copy:hover,.foot-meta .ft-link:hover{color:var(--ink)}
+  .foot-open{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+  .foot-open-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);flex-shrink:0}
   .bi{width:16px;height:16px;color:var(--sub);flex-shrink:0}
   .iii-big{display:block;margin-top:20px}
 
@@ -477,6 +491,10 @@
   .rz-contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .rz-contact a:hover{color:var(--accent)}
   .rz-mail-wrap,.rz-mail{position:relative}
+  .rz-copy-wrap{position:relative;display:inline-block}
+  .rz-copy-wrap .rz-toast{left:auto;right:calc(100% + 9px);bottom:auto;top:50%;transform:translate(4px,-50%)}
+  .rz-copy-wrap .rz-toast.show{transform:translate(0,-50%)}
+  .rz-copy-wrap .rz-toast::after{content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);border:4px solid transparent;border-left-color:var(--ink)}
   .rz-mail{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);transition:color .15s}
   .rz-mail:hover{color:var(--accent)}
   .rz-toast{position:absolute;bottom:calc(100% + 6px);left:0;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 2px 6px rgba(0,0,0,.22)}
@@ -504,6 +522,8 @@
     .rz-grid{grid-template-columns:1fr;gap:24px}
     .rz-contact{text-align:left}
     .rz-head{flex-direction:column;gap:10px}
+    .rz-copy-wrap .rz-toast{right:auto;left:calc(100% + 9px);transform:translate(-4px,-50%)}
+    .rz-copy-wrap .rz-toast::after{left:auto;right:100%;border-left-color:transparent;border-right-color:var(--ink)}
   }
   .chips.chips-sm span{font-size:11.5px;padding:4px 9px;font-family:var(--mono);font-weight:600}
   .chips.chips-strong span{font-weight:600;color:#fff;border:none;
@@ -684,7 +704,10 @@
         </span>
         <div class="head-l">
           <h1 class="lh-name"><span class="nm-text">Robert Harris III</span></h1>
-          <span class="lh-role">Senior UX Designer</span>
+          <div class="lh-sub">
+            <span class="lh-role">Senior UX Designer</span>
+            <button class="otw" id="otwBtn" type="button" aria-haspopup="dialog" title="Open my résumé"><span class="otw-dot" aria-hidden="true"></span>Open to work</button>
+          </div>
         </div>
       </div>
       <button class="keycap" id="themeKey" aria-label="Switch to dark mode"><span id="keyIcon"></span></button>
@@ -705,7 +728,7 @@
         <span class="cur-top"><span class="kick">Just launched</span></span>
         <span class="cur-logos"><img class="cur-logo" data-gw="getwyz" alt="GetWyz"></span>
         <span class="cur-title">From &ldquo;someday&rdquo; to HomeOwner Day.</span>
-        <span class="cur-sub">Senior UX Designer at GetWyz, helping users turn homeownership from a vague goal into a clear, actionable plan.</span>
+        <span class="cur-sub">Senior UX Designer at GetWyz, where I helped users turn homeownership from a vague goal into a clear, actionable plan.</span>
         <span class="cur-open">See what we shipped ↗</span>
       </button>
 
@@ -842,7 +865,8 @@
     </main>
 
     <footer class="foot">
-      <div class="foot-meta">Robert Harris III · rh3uxd@gmail.com · Clemmons, NC · remote-friendly</div>
+      <div class="foot-meta">Robert Harris III · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
+      <div class="foot-meta foot-open"><span class="foot-open-dot" aria-hidden="true"></span>Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
       <div class="foot-built">Built on
         <svg class="bi" viewBox="0 0 24 24" fill="currentColor" aria-label="Figma"><path d="M12 3H9.8a3 3 0 0 0 0 6H12V3Z"/><path d="M12 9H9.8a3 3 0 0 0 0 6H12V9Z"/><path d="M12 3h2.2a3 3 0 0 1 0 6H12V3Z"/><circle cx="14.2" cy="12" r="3"/><circle cx="9.8" cy="18" r="3"/></svg>
         <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-label="Claude"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>
@@ -890,7 +914,7 @@
     <p class="m-body">I&rsquo;ve partnered with teams across financial wellness, hospitality, healthcare, pharmacy, OCR, and early-stage product work. Different industries, different constraints, same core responsibility: understand the context, clarify the experience, and design work that can hold up in the real world.</p>
     <ul class="clist">
       <li>
-        <div class="crow"><span class="cco"><span class="dot"></span>GetWyz &amp; GetWyz Mortgage</span><span class="cmeta">Senior UX Designer · Current</span></div>
+        <div class="crow"><span class="cco"><span class="dot"></span>GetWyz &amp; GetWyz Mortgage</span><span class="cmeta">Senior UX Designer · Fintech / Homeownership</span></div>
         <div class="cdesc">Product platform, mortgage point-of-sale experience, GetWyz.com, GetWyzMortgage.com, marketing email templates, brand and marketing materials, design system strategy, and launch support for a full homeownership ecosystem.</div>
       </li>
       <li>
@@ -969,7 +993,7 @@
       <li><span class="node"></span><div class="role">Springboard <span>— UX/UI Design</span></div><div class="when">Nov '20 – Jul '21</div><div class="tl-desc">Formalized the shift into digital product design through research, interaction design, prototyping, testing, and portfolio case study work.</div></li>
       <li><span class="node"></span><div class="role">CapTech Consulting <span>— Interaction Designer · Marriott Bonvoy</span></div><div class="when">Sep '21 – May '22</div><div class="tl-desc">Worked on settings, security, preference management, MFA enhancements, legal copy rollouts, and early vacation-planning experience exploration.</div></li>
       <li><span class="node"></span><div class="role">Mobelux <span>— UX Designer</span></div><div class="when">May '22 – Aug '25</div><div class="tl-desc">Partnered with product teams across healthcare, pharmacy, OCR, sports betting, service, and early-stage products on UX/UI design, user flows, admin tools, websites, design systems, workshops, presentations, and product storytelling.</div></li>
-      <li><span class="node"></span><div class="role">GetWyz <span>— Senior UX Designer</span></div><div class="when">Aug '25 – Present</div><div class="tl-desc">Designing across product, mortgage, brand, marketing, design systems, and launch execution for a full homeownership ecosystem.</div></li>
+      <li><span class="node"></span><div class="role">GetWyz <span>— Senior UX Designer</span></div><div class="when">Aug '25 – Jan '27</div><div class="tl-desc">Designed across product, mortgage, brand, marketing, design systems, and launch execution for a full homeownership ecosystem.</div></li>
     </ul>
   </template>
 
@@ -1201,9 +1225,10 @@
           <div class="rz-role">Senior UX Designer</div>
         </div>
         <div class="rz-contact">
-          Clemmons, NC · Remote-friendly<br>
-          <a href="https://rh3uxd.com" target="_blank" rel="noopener">rh3uxd.com</a> · <span class="rz-mail" id="rzMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span><span class="rz-toast" id="rzToast" role="status" aria-live="polite">copied ✓</span><br>
-          <a href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · 910-988-0530
+          NC · Triad, Charlotte, or Remote<br>
+          <a href="https://rh3uxd.com" target="_blank" rel="noopener">rh3uxd.com</a> · <a href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a><br>
+          <span class="rz-copy-wrap"><span class="rz-mail" id="rzMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span><span class="rz-toast" id="rzToast" role="status" aria-live="polite">copied ✓</span></span><br>
+          <span class="rz-copy-wrap"><span class="rz-mail" id="rzPhone" role="button" tabindex="0" title="Click to copy">910-988-0530</span><span class="rz-toast" id="rzPhoneToast" role="status" aria-live="polite">copied ✓</span></span>
         </div>
       </div>
 
@@ -1260,13 +1285,14 @@
           <section>
             <h4>Experience</h4>
             <div class="rz-job">
-              <div class="rz-job-top"><span class="rz-job-co">GetWyz &amp; GetWyz Mortgage</span><span class="rz-job-when">Aug 2025 – Present</span></div>
+              <div class="rz-job-top"><span class="rz-job-co">GetWyz &amp; GetWyz Mortgage</span><span class="rz-job-when">Aug 2025 – Jan 2027</span></div>
               <div class="rz-job-role">Senior UX Designer · Remote</div>
               <ul>
-                <li>Shape the end-to-end product experience for a homeownership ecosystem as part of a small design team building it from the ground up.</li>
-                <li>Design across the platform, mortgage POS, GetWyz.com, GetWyzMortgage.com, email templates, brand/marketing, and design-system strategy.</li>
-                <li>Partner with developers, copywriters, stakeholders, and leadership to turn a complex financial journey into something clearer and easier to act on.</li>
-                <li>Use AI-assisted workflows for research synthesis, concept exploration, and documentation while keeping design judgment human-led.</li>
+                <li>Shipped a homeownership-planning platform from zero to launch on iOS and web in about a year, on a three-designer team, through a scope that kept moving.</li>
+                <li>Owned the web app, mortgage application portal, internal tools, GetWyz.com, and GetWyzMortgage.com end to end; contributed to the iOS app, email templates, brand, and design-system strategy.</li>
+                <li>Since launch: 350+ registered users, 60+ HomeOwner Day plans created, and a 5.0 App Store rating.</li>
+                <li>Partnered with developers, copywriters, stakeholders, and leadership to make a complex financial journey clearer and easier to act on.</li>
+                <li>Used AI-assisted workflows for research synthesis, concept exploration, and documentation while keeping design judgment human-led.</li>
               </ul>
             </div>
             <div class="rz-job">
@@ -2233,24 +2259,19 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
 
   // d20 — roll for fun (toy only, no email)
   // click-to-copy email — toast appears above the address, fades out after 5s
-  (function ctCopy(){
-    const mail=document.getElementById("ctMail"),toast=document.getElementById("ctToast");if(!mail)return;
-    let timer=null;
-    function copied(){
-      if(toast){toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),5000);}
-    }
-    function doCopy(){
-      const addr=mail.textContent.trim();
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(addr).then(copied).catch(fallback);
-      }else fallback();
-      function fallback(){
-        try{const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");s.removeAllRanges();copied();}catch(e){}
-      }
-    }
-    mail.addEventListener("click",doCopy);
-    mail.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doCopy();}});
-  })();
+  // click-to-copy — one helper for every copy target (contact card, footer, résumé modal); the toast
+  // rises above the copied text and fades after 4s
+  function wireCopy(el,toast){
+    if(!el)return;let timer=null;
+    const copied=()=>{if(toast){toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),4000);}};
+    const fallback=()=>{try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");s.removeAllRanges();copied();}catch(e){}};
+    const doCopy=()=>{const v=el.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(copied).catch(fallback);else fallback();};
+    el.addEventListener("click",doCopy);
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doCopy();}});
+  }
+  wireCopy(document.getElementById("ctMail"),document.getElementById("ctToast"));
+  wireCopy(document.getElementById("ftMail"),document.getElementById("ftToast"));
 
   (function d20init(){
     const die=document.getElementById("d20"),num=document.getElementById("d20num");if(!die)return;
@@ -2429,7 +2450,8 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
   function buildResumePDF(){
     const JS=(window.jspdf&&window.jspdf.jsPDF)||(window.jsPDF);
     if(!JS){console.warn("jsPDF not available");return;}
-    const doc=new JS({unit:"pt",format:"letter"});           // 612 x 792 pt
+    const doc=new JS({unit:"pt",format:"letter",compress:true});   // 612 x 792 pt; deflate the content streams
+    doc.setProperties({title:"Robert Harris III — Senior UX Designer — Résumé",subject:"Résumé",author:"Robert Harris III",keywords:"UX design, product design, senior UX designer, design systems",creator:"rh3uxd.com"});
     const BLUE=[46,134,230], INK=[43,38,32], SUB=[123,116,101], LINE=[210,203,190];
     const PW=612, M=48, colGap=26;
     const leftX=M, leftW=168, rightX=M+leftW+colGap, rightW=PW-M-(M+leftW+colGap);
@@ -2449,8 +2471,20 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     setFont(9,"normal",SUB);doc.text("SENIOR UX DESIGNER",M,M+24);
     // contact, right-aligned
     setFont(8.5,"normal",INK);
-    const contact=["Clemmons, NC · Remote-friendly","rh3uxd.com · rh3uxd@gmail.com","linkedin.com/in/rh3uxd · 910-988-0530"];
-    contact.forEach((t,i)=>{doc.text(t,PW-M,M+2+i*12,{align:"right"});});
+// link segments are tappable (site, email, LinkedIn, phone) with a hairline under them, as in the modal
+    const contactLines=[
+      [{t:"NC · Triad, Charlotte, or Remote"}],
+      [{t:"rh3uxd.com",url:"https://rh3uxd.com"},{t:" · "},{t:"rh3uxd@gmail.com",url:"mailto:rh3uxd@gmail.com"}],
+      [{t:"linkedin.com/in/rh3uxd",url:"https://www.linkedin.com/in/rh3uxd/"},{t:" · "},{t:"910-988-0530",url:"tel:+19109880530"}]
+    ];
+    contactLines.forEach((segs,i)=>{
+      const y=M+2+i*12, total=segs.reduce((w,sg)=>w+doc.getTextWidth(sg.t),0);
+      let x=PW-M-total;
+      segs.forEach(sg=>{const w=doc.getTextWidth(sg.t);
+        if(sg.url){doc.textWithLink(sg.t,x,y,{url:sg.url});doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+2.2,x+w,y+2.2);}
+        else doc.text(sg.t,x,y);
+        x+=w;});
+    });
     // divider
     doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(1);doc.line(M,M+40,PW-M,M+40);
     ly=ry=M+64;
@@ -2472,24 +2506,16 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     setFont(9,"normal",INK);doc.text("B.S., Product Design",leftX,ly);ly+=11;
     setFont(8,"normal",SUB);doc.text("Boone, NC · 2012 – 2018",leftX,ly);ly+=20;
 
-    // Static dot-matrix "III" monogram under Education — rendered to an offscreen canvas, then
-    // placed into the PDF as an image (jsPDF draws raster, so the interactive field becomes a
-    // crisp static mark here). Ink-toned to read as a quiet signature closing the sidebar.
+    // Static dot-matrix "III" monogram under Education — the same grid as the footer mark, drawn as
+    // vector dots so it stays crisp at any zoom and costs a few KB (the raster version was ~1.1 MB).
     (function drawPdfIII(){
-      const SC=4; // supersample for crisp print
       const s=3,barCols=10,rows=40;
       const barW=(barCols-1)*s,cap=(rows-1)*s,gap=s*7.2,padX=s*2,padY=s*2;
-      const cw=(3*barW+2*gap)+padX*2, ch=cap+padY*2;
-      const cvs=document.createElement("canvas");cvs.width=cw*SC;cvs.height=ch*SC;
-      const cx=cvs.getContext("2d");cx.scale(SC,SC);
-      const dotR=Math.max(0.8,s*0.42);
-      cx.fillStyle="#2B2620";
+      const cw=(3*barW+2*gap)+padX*2;
+      const targetW=Math.min(leftW*0.62,92), k=targetW/cw, dotR=Math.max(0.8,s*0.42)*k;
+      doc.setFillColor(INK[0],INK[1],INK[2]);
       for(let bi=0;bi<3;bi++){const x0=padX+bi*(barW+gap);
-        for(let c=0;c<barCols;c++)for(let r=0;r<rows;r++){
-          cx.beginPath();cx.arc(x0+c*s,padY+r*s,dotR,0,6.2832);cx.fill();}}
-      // place at the sidebar column width, keeping aspect
-      const targetW=Math.min(leftW*0.62, 92), targetH=targetW*(ch/cw);
-      try{doc.addImage(cvs.toDataURL("image/png"),"PNG",leftX,ly,targetW,targetH);}catch(e){}
+        for(let c=0;c<barCols;c++)for(let r=0;r<rows;r++)doc.circle(leftX+(x0+c*s)*k,ly+(padY+r*s)*k,dotR,"F");}
     })();
 
     // ---- Right column ----
@@ -2498,8 +2524,8 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     ry=sectionLabel("Experience",rightX,ry,rightW);
 
     const jobs=[
-      {co:"GetWyz & GetWyz Mortgage",when:"Aug 2025 – Present",role:"Senior UX Designer · Remote",
-       bullets:["Shape the end-to-end product experience for a homeownership ecosystem as part of a small design team building it from the ground up.","Design across the platform, mortgage POS, GetWyz.com, GetWyzMortgage.com, email templates, brand/marketing, and design-system strategy.","Partner with developers, copywriters, stakeholders, and leadership to turn a complex financial journey into something clearer and easier to act on.","Use AI-assisted workflows for research synthesis, concept exploration, and documentation while keeping design judgment human-led."]},
+      {co:"GetWyz & GetWyz Mortgage",when:"Aug 2025 – Jan 2027",role:"Senior UX Designer · Remote",
+       bullets:["Shipped a homeownership-planning platform from zero to launch on iOS and web in about a year, on a three-designer team, through a scope that kept moving.","Owned the web app, mortgage application portal, internal tools, GetWyz.com, and GetWyzMortgage.com end to end; contributed to the iOS app, email templates, brand, and design-system strategy.","Since launch: 350+ registered users, 60+ HomeOwner Day plans created, and a 5.0 App Store rating.","Partnered with developers, copywriters, stakeholders, and leadership to make a complex financial journey clearer and easier to act on.","Used AI-assisted workflows for research synthesis, concept exploration, and documentation while keeping design judgment human-led."]},
       {co:"Mobelux",when:"May 2022 – Aug 2025",role:"UX Designer · Remote",
        bullets:["Led UX/UI for websites, web/mobile/iPad apps, admin dashboards, onboarding flows, and design-system initiatives.","Planned and facilitated workshops, critiques, and stakeholder reviews to align teams around the user experience.","Created wireframes, prototypes, hi-fi designs, and implementation-ready handoff for cross-functional teams.","Selected work: Locus Health, Koala Health, Notable Systems, Gozango."]},
       {co:"CapTech Consulting",when:"Sep 2021 – May 2022",role:"Interaction Designer · Richmond, VA",
@@ -2532,17 +2558,9 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     applyGwLogos();
     initReels();
     const csHero=mbody.querySelector(".cs-hero");if(csHero&&ASSETS.scry&&ASSETS.scry.header)csHero.style.backgroundImage="url('"+ASSETS.scry.header.uri+"')";
-    // résumé modal: wire click-to-copy on the email (re-bound each open since content is re-cloned)
-    const rzMail=mbody.querySelector("#rzMail"),rzToast=mbody.querySelector("#rzToast");
-    if(rzMail){
-      let t=null;
-      const copied=()=>{if(rzToast){rzToast.classList.add("show");clearTimeout(t);t=setTimeout(()=>rzToast.classList.remove("show"),4000);}};
-      const doCopy=()=>{const addr=rzMail.textContent.trim();
-        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(copied).catch(fb);}else fb();
-        function fb(){try{const r=document.createRange();r.selectNodeContents(rzMail);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");s.removeAllRanges();copied();}catch(e){}}};
-      rzMail.addEventListener("click",doCopy);
-      rzMail.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();doCopy();}});
-    }
+    // résumé modal: wire click-to-copy on email + phone (re-bound each open since content is re-cloned)
+    wireCopy(mbody.querySelector("#rzMail"),mbody.querySelector("#rzToast"));
+    wireCopy(mbody.querySelector("#rzPhone"),mbody.querySelector("#rzPhoneToast"));
     renderModalIII();
     const rzDl=document.getElementById("rzDownload");
     if(rzDl){rzDl.hidden=(id!=="resume");
@@ -2567,6 +2585,8 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
   });
   const resumeOpenBtn=document.getElementById("resumeOpen");
   if(resumeOpenBtn)resumeOpenBtn.addEventListener("click",()=>openModal("resume",false,"var(--blue)"));
+  const otwBtn=document.getElementById("otwBtn");
+  if(otwBtn)otwBtn.addEventListener("click",()=>openModal("resume",false,"var(--blue)"));
   modal.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeModal();});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeModal();});
 
