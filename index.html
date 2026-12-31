@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.8">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.9">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -2480,7 +2480,7 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
     if(!JS){console.warn("jsPDF not available");return;}
     const BLUE=[46,134,230], INK=[43,38,32], SUB=[123,116,101], LINE=[210,203,190];
     const PW=612, PH=792, M=40, colGap=22, leftW=140;
-    const leftX=M, rightX=M+leftW+colGap, rightW=PW-M-rightX, bottom=PH-M;
+    const leftX=M, rightX=M+leftW+colGap, rightW=PW-M-rightX, bottom=PH-36;
 
     const strengths=["Product strategy & problem framing","Interaction & UX/UI design","User flows, journey mapping, IA","Wireframing, prototyping, usability testing","UX writing, microcopy, content structure","Design systems & component strategy","Accessibility & responsive design","Stakeholder alignment & workshops","Developer handoff, documentation, QA","AI-assisted research & prototyping"];
     const tools=["Figma, Sketch, Adobe CC","Photoshop, Illustrator","Marvel, InVision, Miro, Overflow","HTML, CSS, basic JavaScript","Jira, Confluence, Microsoft Suite","SolidWorks, Keyshot","ChatGPT, Claude"];
@@ -2509,7 +2509,7 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
       function setFont(size,style,color){doc.setFont("helvetica",style||"normal");doc.setFontSize(size);const c=color||INK;doc.setTextColor(c[0],c[1],c[2]);}
       function para(text,x,y,w,size,style,color){setFont(size,style,color);const lines=doc.splitTextToSize(text,w);doc.text(lines,x,y);return y+lines.length*lh(size);}
       function sectionLabel(text,x,y,w){setFont(8.5,"bold",BLUE);doc.text(text.toUpperCase(),x,y);
-        doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+5,x+w,y+5);return y+14+4*g;}
+        doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+5,x+w,y+5);return y+18+4*g;}
 
       // ---- Header ----
       setFont(26,"bold",INK);doc.text("Robert Harris ",M,M+8);
@@ -2532,7 +2532,7 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
           x+=w;});
       });
       doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(1);doc.line(M,M+40,PW-M,M+40);
-      ly=ry=M+62;
+      ly=ry=M+58;
 
       // ---- Left sidebar ----
       ly=sectionLabel("Skills",leftX,ly,leftW);
