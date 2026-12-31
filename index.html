@@ -2,10 +2,10 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.2">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.4">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Robert Harris III — Senior UX Designer</title>
+<title>Robert Harris III · Senior UX Designer</title>
 <meta name="description" content="Robert Harris III is a senior UX designer who makes complicated products behave themselves.">
 <meta name="author" content="Robert Harris III">
 <link rel="canonical" href="https://rh3uxd.com/">
@@ -17,7 +17,7 @@
 <!-- Open Graph (LinkedIn, Facebook, iMessage previews) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rh3uxd.com/">
-<meta property="og:title" content="Robert Harris III — Senior UX Designer">
+<meta property="og:title" content="Robert Harris III · Senior UX Designer">
 <meta property="og:description" content="Senior UX Designer who makes complicated products behave themselves. Product strategy, interaction design, and end-to-end digital product work.">
 <meta property="og:image" content="https://rh3uxd.com/og-preview.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Robert Harris III — Senior UX Designer">
+<meta name="twitter:title" content="Robert Harris III · Senior UX Designer">
 <meta name="twitter:description" content="Senior UX Designer who makes complicated products behave themselves.">
 <meta name="twitter:image" content="https://rh3uxd.com/og-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,14 +122,13 @@
     display:flex;align-items:baseline;gap:.16em;flex-wrap:wrap;cursor:default}
   .nm-iii{display:inline-block;vertical-align:baseline}
   .lh-role{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--sub);text-transform:uppercase}
-  .lh-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  /* "Open to work" badge: brand yellow, dark ink text in both themes, opens the résumé modal */
-  .otw{--otw:var(--yellow);display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1F1B16;background:var(--otw);border:0;border-radius:999px;padding:6px 12px 6px 10px;cursor:pointer;line-height:1;white-space:nowrap;box-shadow:0 1px 0 color-mix(in srgb,var(--otw) 55%,#000);transition:transform .18s,box-shadow .18s,filter .18s}
-  .otw:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 4px 12px color-mix(in srgb,var(--otw) 45%,transparent)}
-  .otw:active{transform:translateY(0);box-shadow:0 1px 0 color-mix(in srgb,var(--otw) 55%,#000)}
-  .otw:focus-visible{outline:2.5px solid var(--otw);outline-offset:3px}
-  .otw-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#1F1B16;flex-shrink:0}
-  .otw-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1F1B16;opacity:.45;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite}
+  .lh-sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  /* "Open to work": bold text beside the role kicker, purple in light mode / yellow in dark, opens the résumé modal */
+  .otw{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);background:none;border:0;padding:0 0 1px;cursor:pointer;line-height:1.2;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .18s,opacity .18s}
+  html[data-theme="dark"] .otw{color:var(--yellow)}
+  .otw:hover{border-bottom-color:currentColor}
+  .otw:active{opacity:.75}
+  .otw:focus-visible{outline:2.5px solid currentColor;outline-offset:3px;border-radius:3px}
   /* per-letter ripple (slower) */
   .lh-name .ltr{display:inline-block;transform-origin:bottom center;will-change:transform}
   .lh-name .ltr.pop{animation:letterpop .6s cubic-bezier(.3,.8,.25,1)}
@@ -326,11 +325,10 @@
   .foot-meta,.foot-built{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--sub);text-align:center}
   .foot-built{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
   .ft-copy-wrap{position:relative;display:inline-block}
-  .foot-meta .ft-copy{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--sub) 65%,transparent);transition:color .15s}
-  .foot-meta .ft-link{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--sub) 45%,transparent);transition:color .15s}
-  .foot-meta .ft-copy:hover,.foot-meta .ft-link:hover{color:var(--ink)}
-  .foot-open{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-  .foot-open-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);flex-shrink:0}
+  .foot-meta .ft-copy,.foot-meta .ft-link{color:var(--ink);text-decoration:none;transition:opacity .15s}
+  .foot-meta .ft-copy{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
+  .foot-meta .ft-link{border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+  .foot-meta .ft-copy:hover,.foot-meta .ft-link:hover{opacity:.72}
   .bi{width:16px;height:16px;color:var(--sub);flex-shrink:0}
   .iii-big{display:block;margin-top:20px}
 
@@ -438,18 +436,19 @@
   }
 
   /* modal */
-  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;align-items:safe center;justify-content:center;padding:clamp(12px,3vw,40px)}
   .modal.show{display:flex}
   .modal-bd{position:absolute;inset:0;background:rgba(20,16,10,.5);backdrop-filter:blur(0px);opacity:0;transition:opacity .5s ease,backdrop-filter .5s ease}
   .modal.in .modal-bd{opacity:1;backdrop-filter:blur(5px)}
-  .modal-panel{position:relative;z-index:1;width:100%;max-width:680px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
+  .modal-panel{position:relative;z-index:1;width:100%;max-width:680px;max-height:88vh;max-height:min(88dvh,100%);display:flex;flex-direction:column;overflow:hidden;
     background:var(--paper);border:2px solid var(--accent,var(--line));border-radius:20px;
     box-shadow:0 36px 80px -22px rgba(20,16,10,.62);
     opacity:0;transform:translateY(40px) scale(.9);filter:blur(8px);
     transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),filter .5s ease}
   .modal-panel.wide{max-width:940px}
   .modal.in .modal-panel{opacity:1;transform:none;filter:none}
-  .modal-scroll{overflow:auto;padding:clamp(24px,3.2vw,40px)}
+  .modal-scroll{overflow-x:hidden;overflow-y:auto;overflow-wrap:break-word;min-width:0;padding:clamp(24px,3.2vw,40px)}
+  .modal-scroll img,.modal-scroll video,.modal-scroll table{max-width:100%}
   .modal-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
     background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;display:grid;place-items:center;z-index:5;transition:background .2s,transform .2s}
   .modal-x:hover{background:var(--card-alt);transform:rotate(90deg)}
@@ -492,10 +491,12 @@
   .rz-contact a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .rz-contact a:hover{color:var(--accent)}
   .rz-mail-wrap,.rz-mail{position:relative}
-  .rz-copy-wrap{position:relative;display:inline-block}
-  .rz-copy-wrap .rz-toast{left:auto;right:calc(100% + 9px);bottom:auto;top:50%;transform:translate(4px,-50%)}
-  .rz-copy-wrap .rz-toast.show{transform:translate(0,-50%)}
-  .rz-copy-wrap .rz-toast::after{content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);border:4px solid transparent;border-left-color:var(--ink)}
+  /* the copy toast sits beside the whole email · phone line: to its left on desktop (block is right-aligned,
+     so that space is empty), to its right on narrow screens where the block is left-aligned */
+  .rz-copy-line{position:relative;display:inline-block;white-space:nowrap}
+  .rz-copy-line .rz-toast{left:auto;right:calc(100% + 9px);bottom:auto;top:50%;transform:translate(4px,-50%)}
+  .rz-copy-line .rz-toast.show{transform:translate(0,-50%)}
+  .rz-copy-line .rz-toast::after{content:"";position:absolute;top:50%;left:100%;transform:translateY(-50%);border:4px solid transparent;border-left-color:var(--ink)}
   .rz-mail{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);transition:color .15s}
   .rz-mail:hover{color:var(--accent)}
   .rz-toast{position:absolute;bottom:calc(100% + 6px);left:0;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease;box-shadow:0 2px 6px rgba(0,0,0,.22)}
@@ -523,8 +524,13 @@
     .rz-grid{grid-template-columns:1fr;gap:24px}
     .rz-contact{text-align:left}
     .rz-head{flex-direction:column;gap:10px}
-    .rz-copy-wrap .rz-toast{right:auto;left:calc(100% + 9px);transform:translate(-4px,-50%)}
-    .rz-copy-wrap .rz-toast::after{left:auto;right:100%;border-left-color:transparent;border-right-color:var(--ink)}
+    .rz-copy-line .rz-toast{right:auto;left:calc(100% + 9px);transform:translate(-4px,-50%)}
+    .rz-copy-line .rz-toast::after{left:auto;right:100%;border-left-color:transparent;border-right-color:var(--ink)}
+    /* stacked rows on narrow screens: no left/right text fighting for one line, nothing forced onto one line */
+    .crow{flex-direction:column;align-items:flex-start;gap:3px}
+    .cmeta{text-align:left;white-space:normal}
+    .rz-job-when{white-space:normal}
+    .sev.pos .posbox{grid-template-columns:1fr 1fr}
   }
   .chips.chips-sm span{font-size:11.5px;padding:4px 9px;font-family:var(--mono);font-weight:600}
   .chips.chips-strong span{font-weight:600;color:#fff;border:none;
@@ -687,6 +693,8 @@
       grid-template-areas:"curr" "scry" "clients" "contact" "think" "toolkit" "ai" "movies" "books" "path" "weather" "music";}
     .c-currently{min-height:230px}.c-scry{min-height:210px}.c-movies,.c-books{min-height:340px}
     .grid3{grid-template-columns:1fr}.routes,.sev{grid-template-columns:1fr}
+    .sev.pos .posbox{grid-template-columns:1fr}
+    .modal-scroll{padding:18px 16px 24px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -707,7 +715,7 @@
           <h1 class="lh-name"><span class="nm-text">Robert Harris III</span></h1>
           <div class="lh-sub">
             <span class="lh-role">Senior UX Designer</span>
-            <button class="otw" id="otwBtn" type="button" aria-haspopup="dialog" title="Open my résumé"><span class="otw-dot" aria-hidden="true"></span>Open to work</button>
+            <button class="otw" id="otwBtn" type="button" aria-haspopup="dialog" title="Open my résumé">Open to work</button>
           </div>
         </div>
       </div>
@@ -742,7 +750,7 @@
       <button class="card content c-think" data-modal="think" aria-haspopup="dialog">
         <span class="ind">↗</span>
         <span class="q">Complexity is not the problem. <b>Losing the user is.</b></span>
-        <span class="by sr-only">— how I think</span>
+        <span class="by sr-only">how I think</span>
       </button>
 
       <button class="card content c-toolkit" data-modal="toolkit" aria-haspopup="dialog">
@@ -867,7 +875,7 @@
 
     <footer class="foot">
       <div class="foot-meta">Robert Harris III · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
-      <div class="foot-meta foot-open"><span class="foot-open-dot" aria-hidden="true"></span>Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
+      <div class="foot-meta">Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
       <div class="foot-built">Built on
         <svg class="bi" viewBox="0 0 24 24" fill="currentColor" aria-label="Figma"><path d="M12 3H9.8a3 3 0 0 0 0 6H12V3Z"/><path d="M12 9H9.8a3 3 0 0 0 0 6H12V9Z"/><path d="M12 3h2.2a3 3 0 0 1 0 6H12V3Z"/><circle cx="14.2" cy="12" r="3"/><circle cx="9.8" cy="18" r="3"/></svg>
         <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-label="Claude"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>
@@ -989,19 +997,19 @@
     <p class="m-kick">The path</p>
     <h2 class="m-title" id="mtitle">How I got here.</h2>
     <ul class="tl">
-      <li><span class="node"></span><div class="role">Appalachian State University <span>— B.S., Product Design</span></div><div class="when">2012 – 2018</div><div class="tl-desc">Where I learned to think in systems, materials, constraints, and real-world use before moving fully into digital product design.</div></li>
-      <li><span class="node"></span><div class="role">WestRock <span>— Structural Designer · Healthcare packaging</span></div><div class="when">Jul '18 – Feb '21</div><div class="tl-desc">Designed packaging systems for regulated healthcare contexts, where details, constraints, sustainability, and usability mattered before I ever had &ldquo;UX&rdquo; in my title.</div></li>
-      <li><span class="node"></span><div class="role">Springboard <span>— UX/UI Design</span></div><div class="when">Nov '20 – Jul '21</div><div class="tl-desc">Formalized the shift into digital product design through research, interaction design, prototyping, testing, and portfolio case study work.</div></li>
-      <li><span class="node"></span><div class="role">CapTech Consulting <span>— Interaction Designer · Marriott Bonvoy</span></div><div class="when">Sep '21 – May '22</div><div class="tl-desc">Worked on settings, security, preference management, MFA enhancements, legal copy rollouts, and early vacation-planning experience exploration.</div></li>
-      <li><span class="node"></span><div class="role">Mobelux <span>— UX Designer</span></div><div class="when">May '22 – Aug '25</div><div class="tl-desc">Partnered with product teams across healthcare, pharmacy, OCR, sports betting, service, and early-stage products on UX/UI design, user flows, admin tools, websites, design systems, workshops, presentations, and product storytelling.</div></li>
-      <li><span class="node"></span><div class="role">GetWyz <span>— Senior UX Designer</span></div><div class="when">Aug '25 – Jan '27</div><div class="tl-desc">Designed across product, mortgage, brand, marketing, design systems, and launch execution for a full homeownership ecosystem.</div></li>
+      <li><span class="node"></span><div class="role">Appalachian State University <span>· B.S., Product Design</span></div><div class="when">2012 – 2018</div><div class="tl-desc">Where I learned to think in systems, materials, constraints, and real-world use before moving fully into digital product design.</div></li>
+      <li><span class="node"></span><div class="role">WestRock <span>· Structural Designer · Healthcare packaging</span></div><div class="when">Jul '18 – Feb '21</div><div class="tl-desc">Designed packaging systems for regulated healthcare contexts, where details, constraints, sustainability, and usability mattered before I ever had &ldquo;UX&rdquo; in my title.</div></li>
+      <li><span class="node"></span><div class="role">Springboard <span>· UX/UI Design</span></div><div class="when">Nov '20 – Jul '21</div><div class="tl-desc">Formalized the shift into digital product design through research, interaction design, prototyping, testing, and portfolio case study work.</div></li>
+      <li><span class="node"></span><div class="role">CapTech Consulting <span>· Interaction Designer · Marriott Bonvoy</span></div><div class="when">Sep '21 – May '22</div><div class="tl-desc">Worked on settings, security, preference management, MFA enhancements, legal copy rollouts, and early vacation-planning experience exploration.</div></li>
+      <li><span class="node"></span><div class="role">Mobelux <span>· UX Designer</span></div><div class="when">May '22 – Aug '25</div><div class="tl-desc">Partnered with product teams across healthcare, pharmacy, OCR, sports betting, service, and early-stage products on UX/UI design, user flows, admin tools, websites, design systems, workshops, presentations, and product storytelling.</div></li>
+      <li><span class="node"></span><div class="role">GetWyz <span>· Senior UX Designer</span></div><div class="when">Aug '25 – Jan '27</div><div class="tl-desc">Designed across product, mortgage, brand, marketing, design systems, and launch execution for a full homeownership ecosystem.</div></li>
     </ul>
   </template>
 
   <template id="m-scry">
     <div class="cs" style="--accent:var(--blue)">
       <p class="m-kick">Case study · end-to-end · sole designer</p>
-      <h2 class="m-title" id="mtitle">SCRY — games you'll actually love.</h2>
+      <h2 class="m-title" id="mtitle">SCRY: games you'll actually love.</h2>
       <div class="cs-hero">
         <div class="mk">SCRY</div>
         <div class="tg">A gamer's tool that doesn't play.</div>
@@ -1009,10 +1017,10 @@
       </div>
 
       <h3>Overview</h3>
-      <p class="lead">Gaming is a multi-billion-dollar world, and the best part is the hunt for that next great adventure. SCRY is a gamer's tool that helps players choose their next title with confidence — through thoughtful search and adaptive exploration, not sponsored noise.</p>
+      <p class="lead">Gaming is a multi-billion-dollar world, and the best part is the hunt for that next great adventure. SCRY is a gamer's tool that helps players choose their next title with confidence, through thoughtful search and adaptive exploration rather than sponsored noise.</p>
 
       <h3>The problem</h3>
-      <p>The platforms gamers actually use to find games work against them. They push sponsored content for profit, serve shallow suggestions that miss the mark, and bury games under vague genres and one-number ratings — so it's hard to tell whether a game is right for you.</p>
+      <p>The platforms gamers actually use to find games work against them. They push sponsored content for profit, serve shallow suggestions that miss the mark, and bury games under vague genres and one-number ratings, so it's hard to tell whether a game is right for you.</p>
       <div class="callout">Because gamers' tastes vary so wildly, <b>the real challenge was a universally intuitive app that adapts to each player while still inviting genuine exploration.</b></div>
 
       <figure><img data-sk="problem" alt="Obstacles diagram"><figcaption>The obstacles gamers hit when hunting for a game.</figcaption></figure>
@@ -1021,7 +1029,7 @@
       <ul class="cs-list">
         <li>An engaging onboarding flow that personalizes the app to each gamer's interests and playstyle.</li>
         <li>Tailored, themed playlists that guide gently while opening up exploration.</li>
-        <li>Quick <i>and</i> advanced search — agile when you know what you want, deep when you don't.</li>
+        <li>Quick <i>and</i> advanced search: agile when you know what you want, deep when you don't.</li>
         <li>Saveable, organized playlists plus alerts the player actually controls.</li>
         <li>A reimagined rating system that stops good games from getting buried.</li>
       </ul>
@@ -1038,8 +1046,8 @@
       <h4>Competitor analysis</h4>
       <p>I mapped how gamers find games today across three lanes. <b>Social media</b> is great for breadth but drowns you in spam and untrustworthy reviews. <b>Game news</b> is the most detailed but opinionated and slow to digest. <b>Online stores</b> search well but nudge you toward sales over fit, with shallow info and vague genres.</p>
       <h4>Interviews · six gamers</h4>
-      <p>Two things decided whether someone actually played a game: <b>price</b>, and whether <b>someone they trusted</b> was playing it. The recurring theme underneath everything was distrust — of reviews, ratings, and summaries — which left players unsure what a game really was.</p>
-      <div class="pull pull--center">"I want an app that knows me better — so when I search, it already knows what I don't like."<span class="who">Casey F. · mobile gamer</span></div>
+      <p>Two things decided whether someone actually played a game: <b>price</b>, and whether <b>someone they trusted</b> was playing it. The recurring theme underneath everything was distrust of reviews, ratings, and summaries, which left players unsure what a game really was.</p>
+      <div class="pull pull--center">"I want an app that knows me better, so when I search, it already knows what I don't like."<span class="who">Casey F. · mobile gamer</span></div>
       <p>Gamers also leaned hard on "top lists," and described games by <i>motivation</i> (the feeling) more than genre. That reframed the whole design: identify games by what they make you feel, and earn trust before making a single suggestion.</p>
 
       <figure><img data-sk="complogos" alt="Where gamers look"><figcaption>Where gamers look today.</figcaption></figure>
@@ -1063,28 +1071,28 @@
       </div>
       <p class="cs-caption" style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--sub);margin-top:10px">Six interviews: methods, criteria, frustrations.</p>
       <h3>The journey</h3>
-      <p>Mapping Desire → Explore → Search → Find → Play showed the emotional low points sit squarely in <b>Explore</b> and <b>Search</b> — too many options, too little direction. SCRY's job is to gently narrow the field and surface only what helps a decision.</p>
+      <p>Mapping Desire → Explore → Search → Find → Play showed the emotional low points sit squarely in <b>Explore</b> and <b>Search</b>: too many options, too little direction. SCRY's job is to gently narrow the field and surface only what helps a decision.</p>
 
       <figure><img data-sk="journey" alt="Journey map"><figcaption>Friction peaks at Explore and Search.</figcaption></figure>
       <h3>User flow · four red routes</h3>
       <div class="routes">
-        <div class="route"><div class="rn">Red route 1</div><div class="rt">Onboarding</div><p>Earns trust up front — the foundation every suggestion stands on.</p></div>
+        <div class="route"><div class="rn">Red route 1</div><div class="rt">Onboarding</div><p>Earns trust up front, the foundation every suggestion stands on.</p></div>
         <div class="route"><div class="rn">Red route 2</div><div class="rt">Explore</div><p>Multiple themed suggestions built from the player's interests.</p></div>
         <div class="route"><div class="rn">Red route 3</div><div class="rt">Search</div><p>Quick for the obvious, advanced for the niche.</p></div>
-        <div class="route"><div class="rn">Red route 4</div><div class="rt">Game summary</div><p>The last stop before deciding — intuitive, informative, streamlined.</p></div>
+        <div class="route"><div class="rn">Red route 4</div><div class="rt">Game summary</div><p>The last stop before deciding: intuitive, informative, streamlined.</p></div>
       </div>
 
       <figure><img data-sk="userflow" alt="User flow"><figcaption>User flow with the four red routes.</figcaption></figure>
       <h3>Sketches &amp; guerrilla testing</h3>
-      <p>I sketched the four routes in Sketchbook and tested clickable Marvel prototypes with five colleagues. The themed Explore carousels were the clear favorite — people said they'd actually browse. Onboarding imagery and playlist labels needed clarifying, and saving a game needed clearer feedback.</p>
+      <p>I sketched the four routes in Sketchbook and tested clickable Marvel prototypes with five colleagues. The themed Explore carousels were the clear favorite; people said they'd actually browse. Onboarding imagery and playlist labels needed clarifying, and saving a game needed clearer feedback.</p>
 
       <figure><img data-sk="sketches" alt="Sketches"><figcaption>Sketching the red routes.</figcaption></figure>
       <h3>Reinventing the rating</h3>
-      <p>The 5-star scale buries perfectly good games below an arbitrary 4.5. SCRY borrows the gaming-native <b>letter scale</b> — S (best) through F — paired with a per-element breakdown (gameplay, controls, graphics, value…) so you understand a game at a glance.</p>
+      <p>The 5-star scale buries perfectly good games below an arbitrary 4.5. SCRY borrows the gaming-native <b>letter scale</b>, S (best) through F, paired with a per-element breakdown (gameplay, controls, graphics, value…) so you understand a game at a glance.</p>
       <div class="rating" aria-hidden="true"><b>S</b><b>A</b><b>B</b><b>C</b><b>D</b><b>F</b></div>
 
       <h3>Wireframing</h3>
-      <p>Sketches and test refinements came together as wireframes, drawn at iPhone X dimensions so they could move straight into prototyping. I mimicked real interactions — picking interests during onboarding, typing into search, bookmarking a saved game — and built the new letter-rating system into the screens.</p>
+      <p>Sketches and test refinements came together as wireframes, drawn at iPhone X dimensions so they could move straight into prototyping. I mimicked real interactions (picking interests during onboarding, typing into search, bookmarking a saved game) and built the new letter-rating system into the screens.</p>
       <div class="cs-reel" id="scryWires" data-set="wires" data-tone="wire" aria-roledescription="carousel" aria-label="SCRY wireframes">
         <div class="reel-stage">
           <button class="g-nav g-prev" aria-label="Previous wireframe">‹</button>
@@ -1096,14 +1104,14 @@
       </div>
 
       <h3>Branding</h3>
-      <p>"Scry" is fantasy for <i>discovering something with a tool</i> — traditionally a crystal ball. SCRY turns the phone into that crystal ball for finding your next adventure. To Discover + By Means of a Tool = SCRY.</p>
+      <p>"Scry" is fantasy for <i>discovering something with a tool</i>, traditionally a crystal ball. SCRY turns the phone into that crystal ball for finding your next adventure. To Discover + By Means of a Tool = SCRY.</p>
 
       <figure><img data-sk="branding" alt="Branding"><figcaption>Scry = to discover, by means of a tool.</figcaption></figure>
       <h3>Style guide</h3>
-      <p>Intense hues against a dark theme — built to sit beside vibrant game art. Blue and yellow anchor the palette (trust + exploration), with a grey hierarchy for dense screens and Proxima Nova for clean legibility.</p>
+      <p>Intense hues against a dark theme, built to sit beside vibrant game art. Blue and yellow anchor the palette (trust + exploration), with a grey hierarchy for dense screens and Proxima Nova for clean legibility.</p>
       <div class="swatches" aria-hidden="true"><i style="background:#00E4FF"></i><i style="background:#FFD83B"></i><i style="background:#00FF97"></i><i style="background:#FF3939"></i><i style="background:#171a1f"></i></div>
       <h4>Accessibility</h4>
-      <p>Every real color pairing was contrast-checked. Most combinations clear <b>WCAG AAA</b>; the lowest still meet AA — on par with dark themes like the Google Play Store.</p>
+      <p>Every real color pairing was contrast-checked. Most combinations clear <b>WCAG AAA</b>; the lowest still meet AA, on par with dark themes like the Google Play Store.</p>
 
       <div class="sg">
         <div class="sg-grid">
@@ -1176,7 +1184,7 @@
       <p class="cs-caption" style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--sub);margin-top:10px">Every pairing contrast-checked to WCAG AA/AAA.</p>
 
       <h3>The finished product</h3>
-      <p>The high-fidelity build, made in Adobe XD and InVision — onboarding, home, explore, search, the reworked game summary, alerts, and account. Tap through the full flow.</p>
+      <p>The high-fidelity build, made in Adobe XD and InVision: onboarding, home, explore, search, the reworked game summary, alerts, and account. Tap through the full flow.</p>
       <div class="cs-reel" id="scryHifi" data-set="hifis" data-tone="hifi" aria-roledescription="carousel" aria-label="SCRY high-fidelity screens">
         <div class="reel-stage">
           <button class="g-nav g-prev" aria-label="Previous screen">‹</button>
@@ -1201,11 +1209,11 @@
         <div class="posbox"><div>Color scheme &amp; icons; themed, personalized playlist suggestions</div><div>DLC / Events with release dates; recommendable info</div><div>Platform icons on title cards; letter-based rating &amp; breakdown</div><div>Global "Top 10" filters; alerts only for games being played</div></div>
       </div>
       <div class="pull pull--center">"I could actually see myself using this. I love exploring themed categories made specifically for me."<span class="who">Raven S. · hardcore gamer</span></div>
-      <p>Version 2 prioritized legibility, navigation, and hierarchy, and handed players more control — global Explore filters, rearrangeable playlists, a quick letter-rating icon, and a simplified game summary. Re-testing with six new gamers confirmed it felt like a professional, shippable product — while surfacing the last stubborn issue: playlist <i>terminology</i>.</p>
+      <p>Version 2 prioritized legibility, navigation, and hierarchy, and handed players more control: global Explore filters, rearrangeable playlists, a quick letter-rating icon, and a simplified game summary. Re-testing with six new gamers confirmed it felt like a professional, shippable product, while surfacing the last stubborn issue: playlist <i>terminology</i>.</p>
 
       <figure><img data-sk="hifiv2" alt="V2 corrections"><figcaption>Flagged issues → corrected screens in v2.</figcaption></figure>
       <h3>What I learned</h3>
-      <p>The hardest problem wasn't visual — it was language. The home-screen playlists (Currently Playing, Play Next, Coming Soon) only hit ~60% immediate comprehension, though a light walkthrough resolved it. And running an entire study remotely during COVID turned out to be a gift: it made me fluent in fully-digital research, which is exactly where the work is headed.</p>
+      <p>The hardest problem wasn't visual; it was language. The home-screen playlists (Currently Playing, Play Next, Coming Soon) only hit ~60% immediate comprehension, though a light walkthrough resolved it. And running an entire study remotely during COVID turned out to be a gift: it made me fluent in fully-digital research, which is exactly where the work is headed.</p>
 
       <h3>Future roadmap</h3>
       <ul class="cs-list">
@@ -1214,7 +1222,7 @@
         <li>Build a fully interactive final prototype.</li>
       </ul>
 
-      <p class="cs-note">A native rebuild of the original UXfolio case study — reconstructed here, in order, so it lives on rh3uxd.com directly. Every wireframe and hi-fi screen is the real work from the project.</p>
+      <p class="cs-note">A native rebuild of the original UXfolio case study, reconstructed here, in order, so it lives on rh3uxd.com directly. Every wireframe and hi-fi screen is the real work from the project.</p>
     </div>
   </template>
 
@@ -1226,10 +1234,9 @@
           <div class="rz-role">Senior UX Designer</div>
         </div>
         <div class="rz-contact">
-          NC · Triad, Charlotte, or Remote<br>
+          Clemmons, NC · Triad, Charlotte, or Remote<br>
           <a href="https://rh3uxd.com" target="_blank" rel="noopener">rh3uxd.com</a> · <a href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a><br>
-          <span class="rz-copy-wrap"><span class="rz-mail" id="rzMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span><span class="rz-toast" id="rzToast" role="status" aria-live="polite">copied ✓</span></span><br>
-          <span class="rz-copy-wrap"><span class="rz-mail" id="rzPhone" role="button" tabindex="0" title="Click to copy">910-988-0530</span><span class="rz-toast" id="rzPhoneToast" role="status" aria-live="polite">copied ✓</span></span>
+          <span class="rz-copy-line"><span class="rz-mail" id="rzMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span> · <span class="rz-mail" id="rzPhone" role="button" tabindex="0" title="Click to copy">910-988-0530</span><span class="rz-toast" id="rzToast" role="status" aria-live="polite">copied ✓</span><span class="rz-toast" id="rzPhoneToast" role="status" aria-live="polite">copied ✓</span></span>
         </div>
       </div>
 
@@ -1281,7 +1288,7 @@
         <div class="rz-main">
           <section>
             <h4>Summary</h4>
-            <p class="rz-summary">Senior UX Designer with a background in product design, structural design, consulting, and end-to-end digital product work — across financial wellness, healthcare, pharmacy, hospitality, OCR/data workflows, service design, SaaS, and early-stage products. I work the full process: framing the problem, understanding the user, shaping the flow, prototyping, building the system, and staying close through handoff and QA.</p>
+            <p class="rz-summary">Senior UX Designer with a background in product design, structural design, consulting, and end-to-end digital product work across financial wellness, healthcare, pharmacy, hospitality, OCR/data workflows, service design, SaaS, and early-stage products. I work the full process: framing the problem, understanding the user, shaping the flow, prototyping, building the system, and staying close through handoff and QA.</p>
           </section>
           <section>
             <h4>Experience</h4>
@@ -1319,7 +1326,7 @@
               <div class="rz-job-top"><span class="rz-job-co">WestRock</span><span class="rz-job-when">Jul 2018 – Feb 2021</span></div>
               <div class="rz-job-role">Structural Designer · Richmond, VA</div>
               <ul>
-                <li>Designed packaging systems for regulated healthcare contexts — constraints, usability, sustainability, and production feasibility.</li>
+                <li>Designed packaging systems for regulated healthcare contexts: constraints, usability, sustainability, and production feasibility.</li>
                 <li>Partnered with research engineers and plant managers to deliver production-ready packaging on tight timelines.</li>
                 <li>Planned, ran, and analyzed usability tests to meet regulatory and user-experience needs.</li>
               </ul>
@@ -2451,79 +2458,13 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
   function buildResumePDF(){
     const JS=(window.jspdf&&window.jspdf.jsPDF)||(window.jsPDF);
     if(!JS){console.warn("jsPDF not available");return;}
-    const doc=new JS({unit:"pt",format:"letter",compress:true});   // 612 x 792 pt; deflate the content streams
-    doc.setProperties({title:"Robert Harris III — Senior UX Designer — Résumé",subject:"Résumé",author:"Robert Harris III",keywords:"UX design, product design, senior UX designer, design systems",creator:"rh3uxd.com"});
     const BLUE=[46,134,230], INK=[43,38,32], SUB=[123,116,101], LINE=[210,203,190];
-    const PW=612, M=48, colGap=26;
-    const leftX=M, leftW=168, rightX=M+leftW+colGap, rightW=PW-M-(M+leftW+colGap);
-    let ly, ry;
+    const PW=612, PH=792, M=40, colGap=22, leftW=140;
+    const leftX=M, rightX=M+leftW+colGap, rightW=PW-M-rightX, bottom=PH-M;
 
-    function setFont(size,style,color){doc.setFont("helvetica",style||"normal");doc.setFontSize(size);const c=color||INK;doc.setTextColor(c[0],c[1],c[2]);}
-    // wrapped paragraph; returns new y
-    function para(text,x,y,w,size,style,color,lh){setFont(size,style,color);const lines=doc.splitTextToSize(text,w);doc.text(lines,x,y);return y+lines.length*(lh||size*1.32);}
-    function sectionLabel(text,x,y,w){setFont(8.5,"bold",BLUE);doc.text(text.toUpperCase(),x,y);
-      // spaced letters look like the modal's mono labels; jsPDF has no letter-spacing, so just draw a hairline under it
-      doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+5,x+w,y+5);return y+16;}
-
-    // ---- Header ----
-    setFont(26,"bold",INK);doc.text("Robert Harris ",M,M+8);
-    const nameW=doc.getTextWidth("Robert Harris ");
-    setFont(26,"bold",BLUE);doc.text("III",M+nameW,M+8);
-    setFont(9,"normal",SUB);doc.text("SENIOR UX DESIGNER",M,M+24);
-    // contact, right-aligned
-    setFont(8.5,"normal",INK);
-// link segments are tappable (site, email, LinkedIn, phone) with a hairline under them, as in the modal
-    const contactLines=[
-      [{t:"NC · Triad, Charlotte, or Remote"}],
-      [{t:"rh3uxd.com",url:"https://rh3uxd.com"},{t:" · "},{t:"rh3uxd@gmail.com",url:"mailto:rh3uxd@gmail.com"}],
-      [{t:"linkedin.com/in/rh3uxd",url:"https://www.linkedin.com/in/rh3uxd/"},{t:" · "},{t:"910-988-0530",url:"tel:+19109880530"}]
-    ];
-    contactLines.forEach((segs,i)=>{
-      const y=M+2+i*12, total=segs.reduce((w,sg)=>w+doc.getTextWidth(sg.t),0);
-      let x=PW-M-total;
-      segs.forEach(sg=>{const w=doc.getTextWidth(sg.t);
-        if(sg.url){doc.textWithLink(sg.t,x,y,{url:sg.url});doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+2.2,x+w,y+2.2);}
-        else doc.text(sg.t,x,y);
-        x+=w;});
-    });
-    // divider
-    doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(1);doc.line(M,M+40,PW-M,M+40);
-    ly=ry=M+64;
-
-    // ---- Left sidebar ----
-    ly=sectionLabel("Core Strengths",leftX,ly,leftW);
     const strengths=["Product strategy & problem framing","Interaction & UX/UI design","User flows, journey mapping, IA","Wireframing, prototyping, usability testing","UX writing, microcopy, content structure","Design systems & component strategy","Accessibility & responsive design","Stakeholder alignment & workshops","Developer handoff, documentation, QA","AI-assisted research & prototyping"];
-    strengths.forEach(s=>{ly=para(s,leftX,ly,leftW,9,"normal",INK,11.5)+2;});
-    ly+=10;
-    ly=sectionLabel("Tools",leftX,ly,leftW);
     const tools=["Figma, Sketch, Adobe CC","Photoshop, Illustrator","Marvel, InVision, Miro, Overflow","HTML, CSS, basic JavaScript","Jira, Confluence, Microsoft Suite","SolidWorks, Keyshot","ChatGPT, Claude"];
-    tools.forEach(s=>{ly=para(s,leftX,ly,leftW,9,"normal",INK,11.5)+2;});
-    ly+=10;
-    ly=sectionLabel("Education",leftX,ly,leftW);
-    setFont(9.5,"bold",INK);doc.text("Springboard",leftX,ly);ly+=12;
-    setFont(9,"normal",INK);doc.text("UX/UI Design Certification",leftX,ly);ly+=11;
-    setFont(8,"normal",SUB);doc.text("Online · Nov 2020 – Jul 2021",leftX,ly);ly+=16;
-    setFont(9.5,"bold",INK);doc.text("Appalachian State University",leftX,ly);ly+=12;
-    setFont(9,"normal",INK);doc.text("B.S., Product Design",leftX,ly);ly+=11;
-    setFont(8,"normal",SUB);doc.text("Boone, NC · 2012 – 2018",leftX,ly);ly+=20;
-
-    // Static dot-matrix "III" monogram under Education — the same grid as the footer mark, drawn as
-    // vector dots so it stays crisp at any zoom and costs a few KB (the raster version was ~1.1 MB).
-    (function drawPdfIII(){
-      const s=3,barCols=10,rows=40;
-      const barW=(barCols-1)*s,cap=(rows-1)*s,gap=s*7.2,padX=s*2,padY=s*2;
-      const cw=(3*barW+2*gap)+padX*2;
-      const targetW=Math.min(leftW*0.62,92), k=targetW/cw, dotR=Math.max(0.8,s*0.42)*k;
-      doc.setFillColor(INK[0],INK[1],INK[2]);
-      for(let bi=0;bi<3;bi++){const x0=padX+bi*(barW+gap);
-        for(let c=0;c<barCols;c++)for(let r=0;r<rows;r++)doc.circle(leftX+(x0+c*s)*k,ly+(padY+r*s)*k,dotR,"F");}
-    })();
-
-    // ---- Right column ----
-    ry=sectionLabel("Summary",rightX,ry,rightW);
-    ry=para("Senior UX Designer with a background in product design, structural design, consulting, and end-to-end digital product work — across financial wellness, healthcare, pharmacy, hospitality, OCR/data workflows, service design, SaaS, and early-stage products. I work the full process: framing the problem, understanding the user, shaping the flow, prototyping, building the system, and staying close through handoff and QA.",rightX,ry,rightW,9.5,"normal",INK,13)+8;
-    ry=sectionLabel("Experience",rightX,ry,rightW);
-
+    const summary="Senior UX Designer with a background in product design, structural design, consulting, and end-to-end digital product work across financial wellness, healthcare, pharmacy, hospitality, OCR/data workflows, service design, SaaS, and early-stage products. I work the full process: framing the problem, understanding the user, shaping the flow, prototyping, building the system, and staying close through handoff and QA.";
     const jobs=[
       {co:"GetWyz & GetWyz Mortgage",when:"Aug 2025 – Jan 2027",role:"Senior UX Designer · Remote",
        bullets:["Shipped a homeownership-planning platform from zero to launch on iOS and web in about a year, on a three-designer team, through a scope that kept moving.","Owned the web app, mortgage application portal, internal tools, GetWyz.com, and GetWyzMortgage.com end to end; contributed to the iOS app, email templates, brand, and design-system strategy.","Since launch: 350+ registered users, 60+ HomeOwner Day plans created, and a 5.0 App Store rating.","Partnered with developers, copywriters, stakeholders, and leadership to make a complex financial journey clearer and easier to act on.","Used AI-assisted workflows for research synthesis, concept exploration, and documentation while keeping design judgment human-led."]},
@@ -2532,23 +2473,96 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
       {co:"CapTech Consulting",when:"Sep 2021 – May 2022",role:"Interaction Designer · Richmond, VA",
        bullets:["Consulted for Marriott Bonvoy's mobile app teams across settings, security, preference management, and legal copy.","Created wireframes, hi-fi mockups, user tests, and prototypes for iOS and Android.","Collaborated with legal, copywriters, and design leadership on critical copy rollouts and MFA enhancements."]},
       {co:"WestRock",when:"Jul 2018 – Feb 2021",role:"Structural Designer · Richmond, VA",
-       bullets:["Designed packaging systems for regulated healthcare contexts — constraints, usability, sustainability, and production feasibility.","Partnered with research engineers and plant managers to deliver production-ready packaging on tight timelines.","Planned, ran, and analyzed usability tests to meet regulatory and user-experience needs."]}
+       bullets:["Designed packaging systems for regulated healthcare contexts: constraints, usability, sustainability, and production feasibility.","Partnered with research engineers and plant managers to deliver production-ready packaging on tight timelines.","Planned, ran, and analyzed usability tests to meet regulatory and user-experience needs."]}
     ];
-    const bottom=792-40;
-    jobs.forEach(j=>{
-      // company + date row
-      setFont(11.5,"bold",INK);doc.text(j.co,rightX,ry);
-      setFont(8,"normal",SUB);doc.text(j.when,rightX+rightW,ry,{align:"right"});
-      ry+=12;
-      setFont(9,"normal",SUB);doc.text(j.role,rightX,ry);ry+=13;
-      j.bullets.forEach(bt=>{
-        setFont(9.5,"normal",BLUE);doc.text("•",rightX,ry);
-        ry=para(bt,rightX+11,ry,rightW-11,9.5,"normal",INK,12.5)+3;
-      });
-      ry+=9;
-    });
 
-    doc.save("RobertHarrisIII_Resume.pdf");
+    // One full layout pass at a given leading factor LF (line-height ÷ font-size). The caller tries generous
+    // leading first and steps down until both columns fit on one page, so the PDF stays a single clean page
+    // for ATS parsers while using as much air as the content allows.
+    function layout(LF){
+      const doc=new JS({unit:"pt",format:"letter",compress:true});   // 612 x 792 pt; deflate the content streams
+      doc.setProperties({title:"Robert Harris III · Senior UX Designer · Résumé",subject:"Résumé",author:"Robert Harris III",keywords:"UX design, product design, senior UX designer, design systems, Figma, prototyping, user research",creator:"rh3uxd.com"});
+      doc.setLineHeightFactor(LF);                                    // wrapped lines inside a paragraph use the same leading as the paragraph advance
+      const g=Math.max(0,Math.min(1,(LF-1.1)/0.32));                 // 1 at LF 1.42 … 0 at LF 1.1: the extra gaps scale with the leading
+      const lh=size=>size*LF;
+      let ly, ry;
+      function setFont(size,style,color){doc.setFont("helvetica",style||"normal");doc.setFontSize(size);const c=color||INK;doc.setTextColor(c[0],c[1],c[2]);}
+      function para(text,x,y,w,size,style,color){setFont(size,style,color);const lines=doc.splitTextToSize(text,w);doc.text(lines,x,y);return y+lines.length*lh(size);}
+      function sectionLabel(text,x,y,w){setFont(8.5,"bold",BLUE);doc.text(text.toUpperCase(),x,y);
+        doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+5,x+w,y+5);return y+14+4*g;}
+
+      // ---- Header ----
+      setFont(26,"bold",INK);doc.text("Robert Harris ",M,M+8);
+      const nameW=doc.getTextWidth("Robert Harris ");
+      setFont(26,"bold",BLUE);doc.text("III",M+nameW,M+8);
+      setFont(9,"normal",SUB);doc.text("SENIOR UX DESIGNER",M,M+24);
+      // contact, right-aligned; link segments are tappable (site, email, LinkedIn, phone) with a hairline, as in the modal
+      setFont(8.5,"normal",INK);
+      const contactLines=[
+        [{t:"Clemmons, NC · Triad, Charlotte, or Remote"}],
+        [{t:"rh3uxd.com",url:"https://rh3uxd.com"},{t:" · "},{t:"linkedin.com/in/rh3uxd",url:"https://www.linkedin.com/in/rh3uxd/"}],
+        [{t:"rh3uxd@gmail.com",url:"mailto:rh3uxd@gmail.com"},{t:" · "},{t:"910-988-0530",url:"tel:+19109880530"}]
+      ];
+      contactLines.forEach((segs,i)=>{
+        const y=M+2+i*12.5, total=segs.reduce((w,sg)=>w+doc.getTextWidth(sg.t),0);
+        let x=PW-M-total;
+        segs.forEach(sg=>{const w=doc.getTextWidth(sg.t);
+          if(sg.url){doc.textWithLink(sg.t,x,y,{url:sg.url});doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.5);doc.line(x,y+2.2,x+w,y+2.2);}
+          else doc.text(sg.t,x,y);
+          x+=w;});
+      });
+      doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(1);doc.line(M,M+40,PW-M,M+40);
+      ly=ry=M+62;
+
+      // ---- Left sidebar ----
+      ly=sectionLabel("Skills",leftX,ly,leftW);
+      strengths.forEach(t=>{ly=para(t,leftX,ly,leftW,9,"normal",INK)+1.5+1.5*g;});
+      ly+=8+6*g;
+      ly=sectionLabel("Tools",leftX,ly,leftW);
+      tools.forEach(t=>{ly=para(t,leftX,ly,leftW,9,"normal",INK)+1.5+1.5*g;});
+      ly+=8+6*g;
+      ly=sectionLabel("Education",leftX,ly,leftW);
+      setFont(9.5,"bold",INK);doc.text("Springboard",leftX,ly);ly+=12.5;
+      setFont(9,"normal",INK);doc.text("UX/UI Design Certification",leftX,ly);ly+=11.5;
+      setFont(8,"normal",SUB);doc.text("Online · Nov 2020 – Jul 2021",leftX,ly);ly+=15+4*g;
+      setFont(9.5,"bold",INK);doc.text("Appalachian State University",leftX,ly);ly+=12.5;
+      setFont(9,"normal",INK);doc.text("B.S., Product Design",leftX,ly);ly+=11.5;
+      setFont(8,"normal",SUB);doc.text("Boone, NC · 2012 – 2018",leftX,ly);ly+=18+6*g;
+
+      // Static dot-matrix "III" monogram under Education — the footer mark's grid drawn as vector dots: crisp at any zoom, a few KB
+      (function drawPdfIII(){
+        const s=3,barCols=10,rows=40;
+        const barW=(barCols-1)*s,cap=(rows-1)*s,gap=s*7.2,padX=s*2,padY=s*2;
+        const cw=(3*barW+2*gap)+padX*2, ch=cap+padY*2;
+        const targetW=Math.min(leftW*0.62,92), k=targetW/cw, dotR=Math.max(0.8,s*0.42)*k;
+        doc.setFillColor(INK[0],INK[1],INK[2]);
+        for(let bi=0;bi<3;bi++){const x0=padX+bi*(barW+gap);
+          for(let c=0;c<barCols;c++)for(let r=0;r<rows;r++)doc.circle(leftX+(x0+c*s)*k,ly+(padY+r*s)*k,dotR,"F");}
+        ly+=ch*k;
+      })();
+
+      // ---- Right column ----
+      ry=sectionLabel("Summary",rightX,ry,rightW);
+      ry=para(summary,rightX,ry,rightW,9.5,"normal",INK)+6+5*g;
+      ry=sectionLabel("Experience",rightX,ry,rightW);
+      jobs.forEach((j,ji)=>{
+        setFont(11.5,"bold",INK);doc.text(j.co,rightX,ry);
+        setFont(8,"normal",SUB);doc.text(j.when,rightX+rightW,ry,{align:"right"});
+        ry+=11.5+1.5*g;
+        setFont(9,"normal",SUB);doc.text(j.role,rightX,ry);ry+=11.5+2*g;
+        j.bullets.forEach(bt=>{
+          setFont(9.5,"normal",BLUE);doc.text("•",rightX,ry);
+          ry=para(bt,rightX+11,ry,rightW-11,9.5,"normal",INK)+2+3*g;
+        });
+        if(ji<jobs.length-1)ry+=7+6*g;
+      });
+      return {doc,ry,ly};
+    }
+
+    let out=null;
+    // ry/ly are the *next* baselines, one line past the last text; the real bottom is the last baseline plus descent (~3pt)
+    for(const LF of [1.42,1.38,1.34,1.3,1.27,1.24,1.21,1.18]){out=layout(LF);if(out.ry-9.5*LF+3<=bottom&&out.ly<=bottom)break;}
+    out.doc.save("RobertHarrisIII_Resume.pdf");
   }
 
   function openModal(id,wide,accentVar){
@@ -2591,8 +2605,8 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
   modal.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeModal();});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeModal();});
 
-  console.log("%c👋 You found the source. I care about the details you can't see too.\nLet's talk — rh3uxd@gmail.com","color:#4F9D57;font-size:13px;line-height:1.5");
-  console.log("%c♫ Design fuel: \"Satisfying\" by FASSounds — Pixabay Content License","color:#2E86E6;font-size:11px");
+  console.log("%c👋 You found the source. I care about the details you can't see too.\nLet's talk: rh3uxd@gmail.com","color:#4F9D57;font-size:13px;line-height:1.5");
+  console.log("%c♫ Design fuel: \"Satisfying\" by FASSounds · Pixabay Content License","color:#2E86E6;font-size:11px");
 })();
 </script>
 </body>
