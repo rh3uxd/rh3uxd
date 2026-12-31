@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.5">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.6">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -122,10 +122,11 @@
     display:flex;align-items:baseline;gap:.16em;flex-wrap:wrap;cursor:default}
   .nm-iii{display:inline-block;vertical-align:baseline}
   .lh-role{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--sub);text-transform:uppercase}
-  .lh-sub{display:flex;align-items:baseline;gap:5px 14px;flex-wrap:wrap}   /* row gap matches .head-l so name / role / open-to-work keep one rhythm when it wraps */
+  .lh-sub{display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap}   /* row gap matches .head-l so name / role / open-to-work keep one rhythm when it wraps */
   /* "Open to work": same type as the role kicker, purple in light / yellow in dark, opens the résumé modal */
-  .otw{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--purple);background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit;white-space:nowrap;transition:opacity .18s}
+  .otw{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--purple);background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit;white-space:nowrap;transition:opacity .18s}
   html[data-theme="dark"] .otw{color:var(--yellow)}
+  .lh-dot{font-family:var(--mono);font-size:12px;color:var(--sub)}
   .otw:hover{opacity:.7}
   .otw:focus-visible{outline:2.5px solid currentColor;outline-offset:3px;border-radius:3px}
   /* per-letter ripple (slower) */
@@ -166,7 +167,7 @@
   .content:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
   .ind{position:absolute;top:13px;right:14px;font-family:var(--mono);font-size:14px;color:var(--accent);opacity:0;transform:translate(-2px,2px);transition:.25s}
   .content:hover .ind,.content:focus-visible .ind{opacity:1;transform:none}
-  @media (hover:none){.content .ind{opacity:.6;transform:none}}   /* touch: no hover state, so the affordance stays visible */
+  @media (hover:none){.content .ind{opacity:.75;transform:none}}   /* touch: no hover state, so the affordance stays visible */
   .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
   .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
   .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex-shrink:0;display:block}
@@ -314,7 +315,7 @@
   .poster.is-empty img,.poster.is-empty .pmeta{opacity:0}
   .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
   .poster.fade img{opacity:0}
-  .pmeta{position:absolute;left:0;right:0;bottom:0;padding:26px 13px 12px;color:#fff;transition:opacity .6s ease;
+  .pmeta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 13px 12px;color:#fff;transition:opacity .6s ease;
     background:linear-gradient(to top,rgba(8,6,4,.86),rgba(8,6,4,.5) 45%,rgba(8,6,4,0))}
   .poster.fade .pmeta{opacity:0}
   .pmeta .t{font-family:var(--disp);font-weight:700;font-size:13.5px;line-height:1.18}
@@ -694,6 +695,9 @@
     .bento{grid-template-columns:1fr;grid-auto-rows:minmax(120px,auto);gap:16px;
       grid-template-areas:"curr" "scry" "clients" "toolkit" "think" "ai" "path" "contact" "movies" "books" "weather" "music";}
     .head{align-items:center}
+    .lh-dot{display:none}
+    /* on phones the shelves read as bare images, so their eyebrows come back */
+    .c-movies .kick,.c-books .kick{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
     .c-currently{min-height:230px}.c-scry{min-height:210px}.c-movies,.c-books{min-height:340px}
     .grid3{grid-template-columns:1fr}.routes,.sev{grid-template-columns:1fr}
     .sev.pos .posbox{grid-template-columns:1fr}
@@ -718,6 +722,7 @@
           <h1 class="lh-name"><span class="nm-text">Robert Harris III</span></h1>
           <div class="lh-sub">
             <span class="lh-role">Senior UX Designer</span>
+            <span class="lh-dot" aria-hidden="true">·</span>
             <button class="otw" id="otwBtn" type="button" aria-haspopup="dialog" title="Open my résumé">Open to work</button>
           </div>
         </div>
@@ -731,7 +736,7 @@
         <span class="kick">Case study</span>
         <span class="scry-mark">SCRY</span>
         <span class="scry-tag">A game discovery app built around trust, taste, and the hunt for what to play next.</span>
-        <span class="scry-open">Open the full story ↗</span>
+        <span class="scry-open">Open the full story</span>
         <span class="scry-peek" aria-hidden="true"><img id="scryPeekA" alt=""><img id="scryPeekB" alt=""><span class="tap" id="scryTap"></span></span>
       </button>
 
@@ -741,7 +746,7 @@
         <span class="cur-logos"><img class="cur-logo" data-gw="getwyz" alt="GetWyz"></span>
         <span class="cur-title">From &ldquo;someday&rdquo; to HomeOwner Day.</span>
         <span class="cur-sub">Senior UX Designer at GetWyz, where I helped users turn homeownership from a vague goal into a clear, actionable plan.</span>
-        <span class="cur-open">See what we shipped ↗</span>
+        <span class="cur-open">See what we shipped</span>
       </button>
 
       <button class="card content c-clients" data-modal="clients" aria-haspopup="dialog">
@@ -877,7 +882,7 @@
     </main>
 
     <footer class="foot">
-      <div class="foot-meta"><button class="ft-link ft-res" id="ftResume" type="button" aria-haspopup="dialog">Résumé ↗</button> · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
+      <div class="foot-meta"><button class="ft-link ft-res" id="ftResume" type="button" aria-haspopup="dialog">Résumé</button> · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
       <div class="foot-meta">Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
       <div class="foot-built">Built on
         <svg class="bi" viewBox="0 0 24 24" fill="currentColor" aria-label="Figma"><path d="M12 3H9.8a3 3 0 0 0 0 6H12V3Z"/><path d="M12 9H9.8a3 3 0 0 0 0 6H12V9Z"/><path d="M12 3h2.2a3 3 0 0 1 0 6H12V3Z"/><circle cx="14.2" cy="12" r="3"/><circle cx="9.8" cy="18" r="3"/></svg>
