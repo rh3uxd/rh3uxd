@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.4">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.5">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -122,12 +122,11 @@
     display:flex;align-items:baseline;gap:.16em;flex-wrap:wrap;cursor:default}
   .nm-iii{display:inline-block;vertical-align:baseline}
   .lh-role{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--sub);text-transform:uppercase}
-  .lh-sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  /* "Open to work": bold text beside the role kicker, purple in light mode / yellow in dark, opens the résumé modal */
-  .otw{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);background:none;border:0;padding:0 0 1px;cursor:pointer;line-height:1.2;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .18s,opacity .18s}
+  .lh-sub{display:flex;align-items:baseline;gap:5px 14px;flex-wrap:wrap}   /* row gap matches .head-l so name / role / open-to-work keep one rhythm when it wraps */
+  /* "Open to work": same type as the role kicker, purple in light / yellow in dark, opens the résumé modal */
+  .otw{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--purple);background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit;white-space:nowrap;transition:opacity .18s}
   html[data-theme="dark"] .otw{color:var(--yellow)}
-  .otw:hover{border-bottom-color:currentColor}
-  .otw:active{opacity:.75}
+  .otw:hover{opacity:.7}
   .otw:focus-visible{outline:2.5px solid currentColor;outline-offset:3px;border-radius:3px}
   /* per-letter ripple (slower) */
   .lh-name .ltr{display:inline-block;transform-origin:bottom center;will-change:transform}
@@ -167,6 +166,7 @@
   .content:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
   .ind{position:absolute;top:13px;right:14px;font-family:var(--mono);font-size:14px;color:var(--accent);opacity:0;transform:translate(-2px,2px);transition:.25s}
   .content:hover .ind,.content:focus-visible .ind{opacity:1;transform:none}
+  @media (hover:none){.content .ind{opacity:.6;transform:none}}   /* touch: no hover state, so the affordance stays visible */
   .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
   .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
   .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex-shrink:0;display:block}
@@ -222,7 +222,7 @@
   .c-path{grid-area:path;--accent:var(--purple);padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
   html[data-theme="dark"] .c-path{--accent:var(--yellow)}  /* the one card that flips accent with the theme (like the profile photo): yellow 7.8:1 on dark, purple 4.4:1 on light */
   .tl-vp{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
-  .tl-track{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;animation:tlscroll 14s linear infinite;will-change:transform}
+  .tl-track{position:absolute;left:12px;top:0;width:calc(100% - 12px);display:flex;flex-direction:column;animation:tlscroll 14s linear infinite;will-change:transform}
   .tl-vp:hover .tl-track{animation-play-state:paused}
   @keyframes tlscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   .tl-row{position:relative;padding:9px 0 9px 22px}
@@ -329,6 +329,8 @@
   .foot-meta .ft-copy{cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
   .foot-meta .ft-link{border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
   .foot-meta .ft-copy:hover,.foot-meta .ft-link:hover{opacity:.72}
+  .foot-meta .ft-res{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0;padding:0;margin:0;cursor:pointer;line-height:inherit;color:var(--ink)}
+  .foot-meta .ft-res:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:3px}
   .bi{width:16px;height:16px;color:var(--sub);flex-shrink:0}
   .iii-big{display:block;margin-top:20px}
 
@@ -690,7 +692,8 @@
   }
   @media (max-width:560px){
     .bento{grid-template-columns:1fr;grid-auto-rows:minmax(120px,auto);gap:16px;
-      grid-template-areas:"curr" "scry" "clients" "contact" "think" "toolkit" "ai" "movies" "books" "path" "weather" "music";}
+      grid-template-areas:"curr" "scry" "clients" "toolkit" "think" "ai" "path" "contact" "movies" "books" "weather" "music";}
+    .head{align-items:center}
     .c-currently{min-height:230px}.c-scry{min-height:210px}.c-movies,.c-books{min-height:340px}
     .grid3{grid-template-columns:1fr}.routes,.sev{grid-template-columns:1fr}
     .sev.pos .posbox{grid-template-columns:1fr}
@@ -874,7 +877,7 @@
     </main>
 
     <footer class="foot">
-      <div class="foot-meta">Robert Harris III · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
+      <div class="foot-meta"><button class="ft-link ft-res" id="ftResume" type="button" aria-haspopup="dialog">Résumé ↗</button> · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
       <div class="foot-meta">Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
       <div class="foot-built">Built on
         <svg class="bi" viewBox="0 0 24 24" fill="currentColor" aria-label="Figma"><path d="M12 3H9.8a3 3 0 0 0 0 6H12V3Z"/><path d="M12 9H9.8a3 3 0 0 0 0 6H12V9Z"/><path d="M12 3h2.2a3 3 0 0 1 0 6H12V3Z"/><circle cx="14.2" cy="12" r="3"/><circle cx="9.8" cy="18" r="3"/></svg>
@@ -997,12 +1000,12 @@
     <p class="m-kick">The path</p>
     <h2 class="m-title" id="mtitle">How I got here.</h2>
     <ul class="tl">
-      <li><span class="node"></span><div class="role">Appalachian State University <span>· B.S., Product Design</span></div><div class="when">2012 – 2018</div><div class="tl-desc">Where I learned to think in systems, materials, constraints, and real-world use before moving fully into digital product design.</div></li>
-      <li><span class="node"></span><div class="role">WestRock <span>· Structural Designer · Healthcare packaging</span></div><div class="when">Jul '18 – Feb '21</div><div class="tl-desc">Designed packaging systems for regulated healthcare contexts, where details, constraints, sustainability, and usability mattered before I ever had &ldquo;UX&rdquo; in my title.</div></li>
-      <li><span class="node"></span><div class="role">Springboard <span>· UX/UI Design</span></div><div class="when">Nov '20 – Jul '21</div><div class="tl-desc">Formalized the shift into digital product design through research, interaction design, prototyping, testing, and portfolio case study work.</div></li>
-      <li><span class="node"></span><div class="role">CapTech Consulting <span>· Interaction Designer · Marriott Bonvoy</span></div><div class="when">Sep '21 – May '22</div><div class="tl-desc">Worked on settings, security, preference management, MFA enhancements, legal copy rollouts, and early vacation-planning experience exploration.</div></li>
-      <li><span class="node"></span><div class="role">Mobelux <span>· UX Designer</span></div><div class="when">May '22 – Aug '25</div><div class="tl-desc">Partnered with product teams across healthcare, pharmacy, OCR, sports betting, service, and early-stage products on UX/UI design, user flows, admin tools, websites, design systems, workshops, presentations, and product storytelling.</div></li>
       <li><span class="node"></span><div class="role">GetWyz <span>· Senior UX Designer</span></div><div class="when">Aug '25 – Jan '27</div><div class="tl-desc">Designed across product, mortgage, brand, marketing, design systems, and launch execution for a full homeownership ecosystem.</div></li>
+      <li><span class="node"></span><div class="role">Mobelux <span>· UX Designer</span></div><div class="when">May '22 – Aug '25</div><div class="tl-desc">Partnered with product teams across healthcare, pharmacy, OCR, sports betting, service, and early-stage products on UX/UI design, user flows, admin tools, websites, design systems, workshops, presentations, and product storytelling.</div></li>
+      <li><span class="node"></span><div class="role">CapTech Consulting <span>· Interaction Designer · Marriott Bonvoy</span></div><div class="when">Sep '21 – May '22</div><div class="tl-desc">Worked on settings, security, preference management, MFA enhancements, legal copy rollouts, and early vacation-planning experience exploration.</div></li>
+      <li><span class="node"></span><div class="role">Springboard <span>· UX/UI Design</span></div><div class="when">Nov '20 – Jul '21</div><div class="tl-desc">Formalized the shift into digital product design through research, interaction design, prototyping, testing, and portfolio case study work.</div></li>
+      <li><span class="node"></span><div class="role">WestRock <span>· Structural Designer · Healthcare packaging</span></div><div class="when">Jul '18 – Feb '21</div><div class="tl-desc">Designed packaging systems for regulated healthcare contexts, where details, constraints, sustainability, and usability mattered before I ever had &ldquo;UX&rdquo; in my title.</div></li>
+      <li><span class="node"></span><div class="role">Appalachian State University <span>· B.S., Product Design</span></div><div class="when">2012 – 2018</div><div class="tl-desc">Where I learned to think in systems, materials, constraints, and real-world use before moving fully into digital product design.</div></li>
     </ul>
   </template>
 
@@ -2600,8 +2603,9 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
   });
   const resumeOpenBtn=document.getElementById("resumeOpen");
   if(resumeOpenBtn)resumeOpenBtn.addEventListener("click",()=>openModal("resume",false,"var(--blue)"));
-  const otwBtn=document.getElementById("otwBtn");
+  const otwBtn=document.getElementById("otwBtn"),ftResume=document.getElementById("ftResume");
   if(otwBtn)otwBtn.addEventListener("click",()=>openModal("resume",false,"var(--blue)"));
+  if(ftResume)ftResume.addEventListener("click",()=>openModal("resume",false,"var(--blue)"));
   modal.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeModal();});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeModal();});
 
