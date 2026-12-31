@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.6">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.7">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -222,9 +222,13 @@
 
   .c-path{grid-area:path;--accent:var(--purple);padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
   html[data-theme="dark"] .c-path{--accent:var(--yellow)}  /* the one card that flips accent with the theme (like the profile photo): yellow 7.8:1 on dark, purple 4.4:1 on light */
-  .tl-vp{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+  .tl-vp{position:relative;flex:1;min-height:0;overflow:hidden}
+  /* top/bottom fades as overlays rather than a mask: Safari has stalled animated children of masked boxes */
+  .tl-vp::before,.tl-vp::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:2;pointer-events:none}
+  .tl-vp::before{top:0;background:linear-gradient(180deg,var(--card),transparent)}
+  .tl-vp::after{bottom:0;background:linear-gradient(0deg,var(--card),transparent)}
   .tl-track{position:absolute;left:12px;top:0;width:calc(100% - 12px);display:flex;flex-direction:column;animation:tlscroll 14s linear infinite;will-change:transform}
-  .tl-vp:hover .tl-track{animation-play-state:paused}
+  @media (hover:hover){.tl-vp:hover .tl-track{animation-play-state:paused}}   /* iOS keeps :hover after a tap, which froze the scroll */
   @keyframes tlscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
   .tl-row{position:relative;padding:9px 0 9px 22px}
   .tl-row::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--accent) 38%,var(--line))}
@@ -698,7 +702,7 @@
     .lh-dot{display:none}
     /* on phones the shelves read as bare images, so their eyebrows come back */
     .c-movies .kick,.c-books .kick{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
-    .c-currently{min-height:230px}.c-scry{min-height:210px}.c-movies,.c-books{min-height:340px}
+    .c-currently{min-height:230px}.c-scry{min-height:210px}.c-movies,.c-books{min-height:340px}.c-path{min-height:230px}
     .grid3{grid-template-columns:1fr}.routes,.sev{grid-template-columns:1fr}
     .sev.pos .posbox{grid-template-columns:1fr}
     .modal-scroll{padding:18px 16px 24px}
@@ -882,7 +886,7 @@
     </main>
 
     <footer class="foot">
-      <div class="foot-meta"><button class="ft-link ft-res" id="ftResume" type="button" aria-haspopup="dialog">Résumé</button> · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a> · Clemmons, NC</div>
+      <div class="foot-meta"><button class="ft-link ft-res" id="ftResume" type="button" aria-haspopup="dialog">Résumé</button> · <span class="ft-copy-wrap"><span class="ct-toast" id="ftToast" role="status" aria-live="polite">copied ✓</span><span class="ft-copy" id="ftMail" role="button" tabindex="0" title="Click to copy">rh3uxd@gmail.com</span></span> · <a class="ft-link" href="https://www.linkedin.com/in/rh3uxd/" target="_blank" rel="noopener">linkedin.com/in/rh3uxd</a></div>
       <div class="foot-meta">Open to senior &amp; lead product design roles · Triad, Charlotte, or remote</div>
       <div class="foot-built">Built on
         <svg class="bi" viewBox="0 0 24 24" fill="currentColor" aria-label="Figma"><path d="M12 3H9.8a3 3 0 0 0 0 6H12V3Z"/><path d="M12 9H9.8a3 3 0 0 0 0 6H12V9Z"/><path d="M12 3h2.2a3 3 0 0 1 0 6H12V3Z"/><circle cx="14.2" cy="12" r="3"/><circle cx="9.8" cy="18" r="3"/></svg>
