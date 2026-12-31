@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2026-12-30.7">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2026-12-30.8">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -2275,6 +2275,14 @@ const ASSETS = {"scry": {"wires":[{"k":"w01","cap":"Sign in","uri":"data:image/w
       frag.appendChild(row);
     });}
     const f=document.createDocumentFragment();seq(f);seq(f);track.appendChild(f);
+    // Drive the scroll with GSAP when it is present (it already runs the entrance on every device). iOS WebKit,
+    // Safari and Chrome alike, left the CSS keyframe version of this scroll frozen; a JS-driven transform runs
+    // wherever the entrance runs. The CSS animation stays as the no-GSAP fallback.
+    if(window.gsap&&!reduce){
+      track.style.animation="none";
+      const tw=gsap.fromTo(track,{yPercent:0},{yPercent:-50,duration:14,ease:"none",repeat:-1});
+      if(matchMedia("(hover:hover)").matches){const vp=track.parentElement;vp.addEventListener("mouseenter",()=>tw.pause());vp.addEventListener("mouseleave",()=>tw.resume());}
+    }
   })();
 
   // d20 — roll for fun (toy only, no email)
