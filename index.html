@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2027-01-01.7">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
+<meta name="build" content="2027-01-01.8">   <!-- bump on each deploy; view-source on rh3uxd.com to confirm which build is live -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Robert Harris III · Senior UX Designer</title>
@@ -398,7 +398,7 @@
   @keyframes aishimmer{from{background-position:200% 0}to{background-position:-120% 0}}
   .tw-ai::after{content:none}
   /* dual GetWyz logos in Right Now modal */
-  .m-logos{display:flex;align-items:flex-start;gap:12px;margin:8px 0 12px;flex-wrap:wrap}
+  .m-logos{display:flex;align-items:flex-start;gap:12px;margin:18px 0 14px;flex-wrap:wrap}
   .m-logos .m-logo{margin-bottom:0;height:22px}
   .m-logos .m-logo[data-gw="getwyz_mortgage"]{height:26.8px;margin-top:-2.6px}
   .m-logos .x{font-family:var(--mono);font-size:12px;line-height:22px;color:var(--sub)}
@@ -446,6 +446,8 @@
   /* "Just launched" modal: three rows of shipped screens, light mode only */
   .launch{margin-top:4px}
   .lrow{margin-top:26px}
+  .l-cta{margin-top:16px}
+  .launch + .chips{margin-top:40px}
   .l-h{font-family:var(--disp);font-weight:900;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .l-sub{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--sub)}
   .l-desc{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--sub);max-width:62ch}
@@ -939,6 +941,7 @@
         <figure class="l-web"><img data-l="product-web-light" alt="Product: web screen" loading="lazy" decoding="async"><figcaption>Web</figcaption></figure>
         <figure class="l-mob"><img data-l="product-ios-light" alt="Product: iOS screen" loading="lazy" decoding="async"><figcaption>iOS</figcaption></figure>
       </div>
+      <div class="l-cta"><a class="btn" href="https://apps.apple.com/us/app/getwyz-home-buying-plan/id6758524221" target="_blank" rel="noopener">See the iOS app ↗</a></div>
     </section>
     <section class="lrow" style="--m:.326fr">
       <h3 class="l-h">Marketing <span class="l-sub">getwyz.com</span></h3>
@@ -947,6 +950,7 @@
         <figure class="l-web"><img data-l="marketing-web" alt="Marketing: desktop screen" loading="lazy" decoding="async"><figcaption>Desktop</figcaption></figure>
         <figure class="l-mob"><img data-l="marketing-mobile" alt="Marketing: mobile screen" loading="lazy" decoding="async"><figcaption>Mobile</figcaption></figure>
       </div>
+      <div class="l-cta"><a class="btn" href="https://getwyz.com" target="_blank" rel="noopener">Visit GetWyz.com ↗</a></div>
     </section>
     <section class="lrow" style="--m:.338fr">
       <h3 class="l-h">Mortgage <span class="l-sub">getwyzmortgage.com</span></h3>
@@ -955,17 +959,13 @@
         <figure class="l-web"><img data-l="mortgage-web" alt="Mortgage: desktop screen" loading="lazy" decoding="async"><figcaption>Desktop</figcaption></figure>
         <figure class="l-mob"><img data-l="mortgage-mobile" alt="Mortgage: mobile screen" loading="lazy" decoding="async"><figcaption>Mobile</figcaption></figure>
       </div>
+      <div class="l-cta"><a class="btn" href="https://getwyzmortgage.com" target="_blank" rel="noopener">Visit GetWyz Mortgage ↗</a></div>
     </section>
     </div>
     <div class="chips">
       <span>iOS app</span><span>Web app</span><span>Mortgage point-of-sale</span><span>Internal tools</span><span>Marketing websites</span><span>Brand &amp; marketing</span>
       <span>Email templates</span><span>Design systems</span><span>Product strategy</span><span>Prototyping</span><span>UX writing</span><span>Accessibility</span>
       <span>Developer handoff</span><span>QA</span><span>Stakeholder alignment</span><span>Cross-functional collaboration</span><span>Launch execution</span>
-    </div>
-    <div class="m-cta">
-      <a class="btn" href="https://getwyz.com" target="_blank" rel="noopener">Visit GetWyz.com ↗</a>
-      <a class="btn" href="https://getwyzmortgage.com" target="_blank" rel="noopener">Visit GetWyz Mortgage ↗</a>
-      <a class="btn" href="https://apps.apple.com/us/app/getwyz-home-buying-plan/id6758524221" target="_blank" rel="noopener">Get the iOS app ↗</a>
     </div>
   </template>
 
